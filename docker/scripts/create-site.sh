@@ -36,6 +36,7 @@ docker compose exec backend bench new-site \
   --install-app lms \
   --install-app crm_custom \
   --install-app lms_custom \
+  --install-app hrms_custom \
   --set-default \
   "${SITE_NAME}"
 

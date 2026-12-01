@@ -157,12 +157,13 @@ RUN --mount=type=secret,id=apps_json,target=/run/secrets/apps_json,uid=1000,gid=
     --verbose \
     /home/frappe/frappe-bench
 
-# Install local crm_custom and lms_custom app snapshots into the bench and build assets
+# Install local crm_custom, lms_custom, and hrms_custom app snapshots into the bench and build assets
 COPY --chown=frappe:0 frappe-bench/apps/crm_custom /tmp/crm_custom
 COPY --chown=frappe:0 frappe-bench/apps/lms_custom /tmp/lms_custom
+COPY --chown=frappe:0 frappe-bench/apps/hrms_custom /tmp/hrms_custom
 RUN git config --global user.email "build@soleos.local" && \
   git config --global user.name "Soleos Build" && \
-  for app in crm_custom lms_custom; do \
+  for app in crm_custom lms_custom hrms_custom; do \
     cd "/tmp/${app}" && \
     rm -rf .git __pycache__ "${app}/__pycache__" "${app}/${app}/__pycache__" && \
     test -f "${app}/patches.txt" || touch "${app}/patches.txt" && \
@@ -178,7 +179,7 @@ RUN git config --global user.email "build@soleos.local" && \
   echo "{}" > sites/common_site_config.json && \
   find apps -maxdepth 2 -name ".git" -type d -exec rm -rf {} + && \
   chmod g=u /home/frappe/frappe-bench && \
-  chmod -R g=u /home/frappe/frappe-bench/apps/crm_custom /home/frappe/frappe-bench/apps/lms_custom /home/frappe/frappe-bench/sites /home/frappe/frappe-bench/config
+  chmod -R g=u /home/frappe/frappe-bench/apps/crm_custom /home/frappe/frappe-bench/apps/lms_custom /home/frappe/frappe-bench/apps/hrms_custom /home/frappe/frappe-bench/sites /home/frappe/frappe-bench/config
 
 
 FROM base AS backend

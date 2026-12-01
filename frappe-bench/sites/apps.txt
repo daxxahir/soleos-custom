@@ -13,3 +13,4 @@ hrms
 blog
 crm_custom
 lms_custom
+hrms_custom
