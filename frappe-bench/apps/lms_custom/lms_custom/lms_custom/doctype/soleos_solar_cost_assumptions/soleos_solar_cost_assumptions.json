@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 17:58:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "currency",
+  "panel_cost_per_kw",
+  "inverter_cost_per_kw",
+  "bos_cost_per_kw",
+  "installation_cost_per_kw",
+  "transport_cost_per_kw",
+  "column_break_fin",
+  "gst_percent",
+  "default_subsidy_percent",
+  "min_margin_percent",
+  "target_margin_percent",
+  "annual_generation_kwh_per_kw",
+  "grid_tariff_per_kwh",
+  "financing_interest_percent",
+  "financing_tenure_months"
+ ],
+ "fields": [
+  {
+   "default": "INR",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "label": "Currency"
+  },
+  {
+   "default": "22000",
+   "fieldname": "panel_cost_per_kw",
+   "fieldtype": "Float",
+   "label": "Solar Panel Cost / kW"
+  },
+  {
+   "default": "8500",
+   "fieldname": "inverter_cost_per_kw",
+   "fieldtype": "Float",
+   "label": "Inverter Cost / kW"
+  },
+  {
+   "default": "6500",
+   "fieldname": "bos_cost_per_kw",
+   "fieldtype": "Float",
+   "label": "BOS & Mounting Cost / kW"
+  },
+  {
+   "default": "4500",
+   "fieldname": "installation_cost_per_kw",
+   "fieldtype": "Float",
+   "label": "Installation & Commissioning / kW"
+  },
+  {
+   "default": "1500",
+   "fieldname": "transport_cost_per_kw",
+   "fieldtype": "Float",
+   "label": "Logistics & Transport / kW"
+  },
+  {
+   "fieldname": "column_break_fin",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "13.8",
+   "fieldname": "gst_percent",
+   "fieldtype": "Float",
+   "label": "Composite Tax / GST (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_subsidy_percent",
+   "fieldtype": "Float",
+   "label": "Default Subsidy (%)"
+  },
+  {
+   "default": "12",
+   "fieldname": "min_margin_percent",
+   "fieldtype": "Float",
+   "label": "Minimum Allowed Margin (%)"
+  },
+  {
+   "default": "18",
+   "fieldname": "target_margin_percent",
+   "fieldtype": "Float",
+   "label": "Target Margin (%)"
+  },
+  {
+   "default": "1450",
+   "fieldname": "annual_generation_kwh_per_kw",
+   "fieldtype": "Float",
+   "label": "Annual Generation (kWh / kW)"
+  },
+  {
+   "default": "8.5",
+   "fieldname": "grid_tariff_per_kwh",
+   "fieldtype": "Float",
+   "label": "Grid Tariff / kWh"
+  },
+  {
+   "default": "10.5",
+   "fieldname": "financing_interest_percent",
+   "fieldtype": "Float",
+   "label": "Financing Rate (% p.a.)"
+  },
+  {
+   "default": "60",
+   "fieldname": "financing_tenure_months",
+   "fieldtype": "Int",
+   "label": "Financing Tenure (Months)"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 17:58:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Solar Cost Assumptions",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

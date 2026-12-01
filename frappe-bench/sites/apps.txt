@@ -1,0 +1,15 @@
+frappe
+lms
+insights
+erpnext
+offsite_backups
+telephony
+helpdesk
+builder
+crm
+payments
+india_compliance
+hrms
+blog
+crm_custom
+lms_custom

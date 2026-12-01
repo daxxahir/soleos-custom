@@ -1,0 +1,260 @@
+{
+ "actions": [],
+ "autoname": "format:AICD-{YYYY}-{#####}",
+ "creation": "2026-11-26 14:52:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "author",
+  "course",
+  "chapter",
+  "status",
+  "column_break_source",
+  "source_file",
+  "source_format",
+  "extraction_status",
+  "source_text",
+  "section_break_ai",
+  "ai_provider",
+  "ai_model",
+  "generation_status",
+  "generated_on",
+  "error_message",
+  "section_break_lesson",
+  "lesson_title",
+  "learning_objectives",
+  "lesson_summary",
+  "lesson_content",
+  "suggested_activities",
+  "section_break_quiz",
+  "quiz_title",
+  "quiz_questions_json",
+  "section_break_publish",
+  "reviewer",
+  "review_notes",
+  "published_content_draft",
+  "published_lesson",
+  "published_quiz"
+ ],
+ "fields": [
+  {
+   "default": "__user",
+   "fieldname": "author",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Author",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Target LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "chapter",
+   "fieldtype": "Link",
+   "label": "Target Course Chapter",
+   "options": "Course Chapter"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Workflow Status",
+   "options": "Draft\nGenerated\nUnder Review\nApproved\nRejected\nPublished",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_file",
+   "fieldtype": "Attach",
+   "label": "Source Document"
+  },
+  {
+   "fieldname": "source_format",
+   "fieldtype": "Data",
+   "label": "Source Format",
+   "read_only": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "extraction_status",
+   "fieldtype": "Select",
+   "label": "Extraction Status",
+   "options": "Pending\nExtracted\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_text",
+   "fieldtype": "Long Text",
+   "label": "Extracted / Supplied Source Text"
+  },
+  {
+   "fieldname": "section_break_ai",
+   "fieldtype": "Section Break",
+   "label": "AI Generation Metadata"
+  },
+  {
+   "fieldname": "ai_provider",
+   "fieldtype": "Data",
+   "label": "AI Provider",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "AI Model",
+   "read_only": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "generation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Generation Status",
+   "options": "Pending\nGenerated\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "generated_on",
+   "fieldtype": "Datetime",
+   "label": "Generated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_lesson",
+   "fieldtype": "Section Break",
+   "label": "Generated Lesson Draft"
+  },
+  {
+   "fieldname": "lesson_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Lesson Title"
+  },
+  {
+   "fieldname": "learning_objectives",
+   "fieldtype": "Small Text",
+   "label": "Learning Objectives"
+  },
+  {
+   "fieldname": "lesson_summary",
+   "fieldtype": "Small Text",
+   "label": "Lesson Summary"
+  },
+  {
+   "fieldname": "lesson_content",
+   "fieldtype": "Long Text",
+   "label": "Lesson Content (Markdown)"
+  },
+  {
+   "fieldname": "suggested_activities",
+   "fieldtype": "Small Text",
+   "label": "Suggested Learning Activities"
+  },
+  {
+   "fieldname": "section_break_quiz",
+   "fieldtype": "Section Break",
+   "label": "Generated Quiz Draft"
+  },
+  {
+   "fieldname": "quiz_title",
+   "fieldtype": "Data",
+   "label": "Quiz Title"
+  },
+  {
+   "fieldname": "quiz_questions_json",
+   "fieldtype": "Code",
+   "label": "Quiz Questions (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "section_break_publish",
+   "fieldtype": "Section Break",
+   "label": "Review & Publish"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_notes",
+   "fieldtype": "Small Text",
+   "label": "Review Notes"
+  },
+  {
+   "fieldname": "published_content_draft",
+   "fieldtype": "Link",
+   "label": "Published Content Draft",
+   "options": "Soleos Content Draft",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_lesson",
+   "fieldtype": "Link",
+   "label": "Published Course Lesson",
+   "options": "Course Lesson",
+   "read_only": 1
+  },
+  {
+   "fieldname": "published_quiz",
+   "fieldtype": "Link",
+   "label": "Published LMS Quiz",
+   "options": "LMS Quiz",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 14:52:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos AI Content Draft",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Course Creator",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "autoname": "format:RPS-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "user",
+  "scenario",
+  "mode",
+  "column_break_state",
+  "status",
+  "overall_score",
+  "outcome",
+  "started_on",
+  "completed_on",
+  "section_break_transcript",
+  "transcript_json",
+  "summary_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scenario",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Scenario",
+   "options": "Soleos Roleplay Scenario",
+   "reqd": 1
+  },
+  {
+   "default": "Text",
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "Text\nVoice"
+  },
+  {
+   "fieldname": "column_break_state",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "In Progress",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "In Progress\nSubmitted\nEvaluated\nClosed"
+  },
+  {
+   "default": "0",
+   "fieldname": "overall_score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Overall Score (%)"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "options": "\nPass\nNeeds Coaching\nRetry"
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "section_break_transcript",
+   "fieldtype": "Section Break",
+   "label": "Structured Conversation"
+  },
+  {
+   "fieldname": "transcript_json",
+   "fieldtype": "Code",
+   "label": "Transcript (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "summary_notes",
+   "fieldtype": "Small Text",
+   "label": "Session Summary"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Roleplay Session",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "LMS Student"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

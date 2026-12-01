@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 14:52:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "provider",
+  "api_base_url",
+  "api_key",
+  "model_name",
+  "column_break_opts",
+  "temperature",
+  "timeout_seconds",
+  "max_source_chars"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI Content Generation"
+  },
+  {
+   "default": "OpenAI-Compatible",
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "AI Provider",
+   "options": "OpenAI-Compatible\nAnthropic\nGoogle Gemini\nCustom Webhook"
+  },
+  {
+   "fieldname": "api_base_url",
+   "fieldtype": "Data",
+   "label": "API Base URL"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Data",
+   "label": "Model Name"
+  },
+  {
+   "fieldname": "column_break_opts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.3",
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature"
+  },
+  {
+   "default": "45",
+   "fieldname": "timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Timeout (Seconds)"
+  },
+  {
+   "default": "24000",
+   "fieldname": "max_source_chars",
+   "fieldtype": "Int",
+   "label": "Max Source Characters"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 14:52:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos AI Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Moderator",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

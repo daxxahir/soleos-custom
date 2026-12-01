@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "autoname": "format:COL-{YYYY}-{#####}",
+ "creation": "2026-11-26 14:55:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "category",
+  "owner_user",
+  "file",
+  "external_link",
+  "description",
+  "column_break_version",
+  "version",
+  "version_number",
+  "approval_status",
+  "is_current_version",
+  "previous_version",
+  "section_break_dates",
+  "effective_date",
+  "review_date",
+  "expiry_date",
+  "review_status",
+  "column_break_audit",
+  "reviewer",
+  "approved_by",
+  "approved_on",
+  "last_reviewed_on",
+  "last_review_reminder_date",
+  "last_expiry_reminder_date",
+  "allowed_roles"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Soleos Collateral Category",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Owner",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "File"
+  },
+  {
+   "fieldname": "external_link",
+   "fieldtype": "Data",
+   "label": "External Link"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_version",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1.0",
+   "fieldname": "version",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Version",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "version_number",
+   "fieldtype": "Int",
+   "label": "Version Sequence",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Approval Status",
+   "options": "Draft\nUnder Review\nApproved\nRejected\nSuperseded\nArchived",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_current_version",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Is Current Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_version",
+   "fieldtype": "Link",
+   "label": "Previous Version",
+   "options": "Soleos Training Collateral",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_dates",
+   "fieldtype": "Section Break",
+   "label": "Lifecycle Dates & Access"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date"
+  },
+  {
+   "fieldname": "review_date",
+   "fieldtype": "Date",
+   "label": "Review Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "default": "Up to Date",
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Review Status",
+   "options": "Up to Date\nReview Approaching\nReview Due\nExpired\nArchived"
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Assigned Reviewer",
+   "options": "User"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reviewed_on",
+   "fieldtype": "Date",
+   "label": "Last Reviewed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_review_reminder_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Review Reminder Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_expiry_reminder_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Expiry Reminder Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allowed_roles",
+   "fieldtype": "Data",
+   "label": "Allowed Roles (Comma-separated, blank = All)"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 14:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Training Collateral",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Course Creator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Employee"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "LMS Student"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

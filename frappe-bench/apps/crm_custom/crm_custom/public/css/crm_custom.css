@@ -1,0 +1,706 @@
+/* ==========================================================================
+   Soleos CRM - Custom Layout Extensions (Default Frappe UI Tokens Only)
+   ========================================================================== */
+
+/* Activities Horizontal Switcher Bar & Tasks Footer (Reverted to Native Views) */
+#soleos-activities-taskbar,
+#soleos-tasks-footer-summary,
+#zoho-activities-taskbar {
+  display: none !important;
+}
+
+/* Deals Views Dropdown Menu - Reverted to Native View Controls */
+#soleos-deals-view-dropdown-container,
+#soleos-deals-view-dropdown-btn,
+.soleos-views-menu-popover {
+  display: none !important;
+}
+
+/* Clickable Phone Numbers and Contacts (Inherits Default Frappe UI Color) */
+.soleos-phone-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.soleos-phone-link:hover {
+  text-decoration: underline;
+}
+
+.soleos-contact-link {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.soleos-contact-link:hover {
+  text-decoration: underline;
+}
+
+/* Calendar Modal (Embedded) */
+#soleos-calendar-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: soleosFadeIn 0.15s ease-out;
+}
+
+#soleos-calendar-modal-content {
+  background-color: var(--surface-base);
+  width: 92%;
+  max-width: 1200px;
+  height: 86vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--outline-gray-2);
+}
+
+.soleos-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background-color: var(--surface-gray-1);
+  border-bottom: 1px solid var(--outline-gray-2);
+}
+
+.soleos-modal-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-gray-9);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.soleos-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.soleos-modal-actions a {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-8);
+  font-size: 0.8rem;
+  text-decoration: none;
+  font-weight: 500;
+  border: 1px solid var(--outline-gray-2);
+}
+
+.soleos-modal-actions a:hover {
+  background-color: var(--surface-gray-3);
+}
+
+.soleos-modal-close-btn {
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-8);
+  border: 1px solid var(--outline-gray-2);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.soleos-modal-close-btn:hover {
+  background-color: var(--surface-gray-3);
+}
+
+/* ==========================================================================
+   KANBAN ENHANCEMENTS: DEAL COUNTS & COLUMN CUSTOMIZATION MENU
+   ========================================================================== */
+
+/* Stage Header Title & Count Stacking */
+.soleos-stage-title-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  line-height: 1.25 !important;
+  user-select: none !important;
+  margin-left: 2px !important;
+}
+
+.soleos-stage-deal-count {
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  color: var(--ink-gray-5) !important;
+  margin-top: 2px !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.1 !important;
+}
+
+/* Guard: STRICTLY ensure deal count is only shown inside header, never inside cards or card list */
+[data-column] .soleos-stage-deal-count,
+[data-name] .soleos-stage-deal-count,
+.overflow-y-auto .soleos-stage-deal-count {
+  display: none !important;
+}
+
+/* Custom Three-Dot Column Menu Button */
+.soleos-stage-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-gray-5);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.soleos-stage-more-btn:hover {
+  background-color: var(--surface-gray-3);
+  color: var(--ink-gray-9);
+}
+
+/* Column Dropdown Popover */
+.soleos-stage-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  width: 250px;
+  background: var(--surface-base);
+  border: 1px solid var(--outline-gray-2);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  animation: soleosFadeIn 0.12s ease-out;
+}
+
+.soleos-stage-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  color: var(--ink-gray-7);
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s;
+  user-select: none;
+}
+
+.soleos-stage-dropdown-item:hover {
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-9);
+}
+
+.soleos-stage-dropdown-item .soleos-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  font-size: 14px;
+}
+
+.soleos-stage-dropdown-item.danger {
+  color: var(--ink-red-6);
+}
+
+.soleos-stage-dropdown-item.danger:hover {
+  background-color: var(--surface-red-2);
+  color: var(--ink-red-7);
+}
+
+/* Dropdown Bottom Banner */
+.soleos-stage-menu-banner {
+  margin: 8px 10px 4px 10px;
+  padding: 10px 12px;
+  background: var(--surface-gray-2);
+  border: 1px solid var(--outline-gray-2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.soleos-banner-text {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--ink-gray-7);
+  margin: 0;
+}
+
+.soleos-banner-btn {
+  align-self: flex-start;
+  background-color: var(--surface-gray-10);
+  color: var(--ink-base);
+  border: none;
+  border-radius: 5px;
+  padding: 4px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.soleos-banner-btn:hover {
+  background-color: var(--surface-gray-9);
+}
+
+/* Collapsed Column State */
+.soleos-column-collapsed {
+  width: 52px !important;
+  min-width: 52px !important;
+  padding: 10px 6px !important;
+  transition: width 0.2s ease;
+  overflow: hidden;
+  align-items: center;
+}
+
+.soleos-column-collapsed .soleos-stage-title-wrap {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin-top: 20px;
+}
+
+.soleos-column-collapsed .soleos-stage-deal-count {
+  display: none !important;
+}
+
+.soleos-column-collapsed .overflow-y-auto,
+.soleos-column-collapsed [data-column] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   STAGE AUTOMATION SLIDE-OVER DRAWER
+   ========================================================================== */
+
+#soleos-stage-automation-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 10000;
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+
+#soleos-stage-automation-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 580px;
+  max-width: 95vw;
+  background-color: var(--surface-base);
+  color: var(--ink-gray-8);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15);
+  transform: translateX(0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+#soleos-stage-automation-drawer.closing {
+  transform: translateX(100%);
+}
+
+.soleos-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--outline-gray-2);
+}
+
+.soleos-drawer-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.soleos-drawer-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink-gray-9);
+  margin: 0;
+}
+
+.soleos-stage-pill {
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-7);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--outline-gray-2);
+}
+
+.soleos-drawer-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--ink-gray-5);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+}
+
+.soleos-drawer-close-btn:hover {
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-9);
+}
+
+.soleos-drawer-subtitle {
+  padding: 14px 24px;
+  background-color: var(--surface-gray-1);
+  border-bottom: 1px solid var(--outline-gray-1);
+  font-size: 0.85rem;
+  color: var(--ink-gray-6);
+  line-height: 1.5;
+}
+
+.soleos-drawer-subtitle strong {
+  color: var(--ink-gray-9);
+  font-weight: 600;
+}
+
+.soleos-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Criteria Button & Container */
+.soleos-criteria-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background-color: var(--surface-base);
+  border: 1px solid var(--outline-gray-2);
+  border-radius: 6px;
+  color: var(--ink-gray-8);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  align-self: flex-start;
+}
+
+.soleos-criteria-btn:hover {
+  background-color: var(--surface-gray-2);
+  border-color: var(--outline-gray-3);
+}
+
+.soleos-criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.soleos-criteria-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--surface-gray-1);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--outline-gray-2);
+}
+
+.soleos-criteria-select,
+.soleos-criteria-input {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border: 1px solid var(--outline-gray-2);
+  border-radius: 5px;
+  background-color: var(--surface-base);
+  color: var(--ink-gray-8);
+  outline: none;
+}
+
+.soleos-criteria-select:focus,
+.soleos-criteria-input:focus {
+  border-color: var(--outline-gray-4);
+}
+
+.soleos-criteria-remove {
+  background: transparent;
+  border: none;
+  color: var(--ink-red-5);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  margin-left: auto;
+}
+
+/* Actions Section */
+.soleos-section-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-gray-9);
+  margin: 0 0 10px 0;
+}
+
+.soleos-actions-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.soleos-action-trigger {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--outline-gray-1);
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: var(--surface-base);
+  transition: all 0.12s ease;
+  user-select: none;
+}
+
+.soleos-action-trigger:hover {
+  background-color: var(--surface-gray-2);
+  border-color: var(--outline-gray-2);
+  transform: translateX(2px);
+}
+
+.soleos-action-plus {
+  color: var(--ink-gray-8);
+  font-weight: 700;
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.soleos-action-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-gray-8);
+}
+
+.soleos-badge-new {
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-7);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  margin-left: 8px;
+  text-transform: uppercase;
+}
+
+.soleos-action-arrow {
+  margin-left: auto;
+  color: var(--ink-gray-4);
+  font-size: 1.1rem;
+}
+
+/* Configured Action Cards */
+.soleos-configured-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.soleos-action-card {
+  background-color: var(--surface-gray-1);
+  border: 1px solid var(--outline-gray-2);
+  border-left: 4px solid var(--outline-gray-5);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.soleos-action-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.soleos-action-card-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-gray-9);
+}
+
+.soleos-action-card-delete {
+  background: transparent;
+  border: none;
+  color: var(--ink-red-5);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+}
+
+.soleos-card-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.soleos-card-row label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-gray-6);
+}
+
+.soleos-card-row input,
+.soleos-card-row select,
+.soleos-card-row textarea {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border: 1px solid var(--outline-gray-2);
+  border-radius: 5px;
+  background-color: var(--surface-base);
+  color: var(--ink-gray-8);
+  box-sizing: border-box;
+  outline: none;
+}
+
+.soleos-card-row textarea {
+  min-height: 54px;
+  resize: vertical;
+}
+
+/* Sticky Drawer Footer */
+.soleos-drawer-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background-color: var(--surface-base);
+  border-top: 1px solid var(--outline-gray-2);
+  z-index: 10;
+}
+
+.soleos-btn-cancel {
+  background: transparent;
+  border: 1px solid var(--outline-gray-2);
+  color: var(--ink-gray-7);
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.soleos-btn-cancel:hover {
+  background-color: var(--surface-gray-2);
+  color: var(--ink-gray-9);
+}
+
+.soleos-btn-save {
+  background-color: var(--surface-gray-10);
+  color: var(--ink-base);
+  border: none;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.soleos-btn-save:hover {
+  background-color: var(--surface-gray-9);
+}
+
+/* Toast Notifications */
+.soleos-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--surface-gray-10);
+  color: var(--ink-base);
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  z-index: 100000;
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: soleosFadeIn 0.2s ease-out;
+}
+
+/* ==========================================================================
+   HIDE 'SAVE CHANGES' & 'CANCEL' PROMPT WHEN FILTERING VIEWS
+   ========================================================================== */
+.soleos-hidden-save-view,
+.border-r.pr-2:has(button),
+.flex.flex-row-reverse.items-center.gap-2.border-r.pr-2,
+.flex.items-center.gap-2.border-r.pr-2:has(button) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   MOBILE VIEWPORT ADJUSTMENTS (Default Frappe CRM Responsive Overlays)
+   ========================================================================== */
+@media (max-width: 768px) {
+  #soleos-calendar-modal-content {
+    width: 96% !important;
+    height: 92% !important;
+    border-radius: 10px !important;
+  }
+
+  #soleos-stage-automation-drawer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  .soleos-drawer-header,
+  .soleos-drawer-subtitle,
+  .soleos-drawer-body,
+  .soleos-drawer-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .soleos-toast {
+    left: 16px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+}
+
+@keyframes soleosFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

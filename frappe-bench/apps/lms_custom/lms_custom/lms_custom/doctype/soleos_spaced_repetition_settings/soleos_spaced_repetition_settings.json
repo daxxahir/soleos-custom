@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 14:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "default_fail_interval_days",
+  "default_max_interval_days",
+  "intervals"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Spaced Repetition Scheduler"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_fail_interval_days",
+   "fieldtype": "Int",
+   "label": "Default Fail Interval (Days)"
+  },
+  {
+   "default": "30",
+   "fieldname": "default_max_interval_days",
+   "fieldtype": "Int",
+   "label": "Max Interval (Days)"
+  },
+  {
+   "fieldname": "intervals",
+   "fieldtype": "Table",
+   "label": "Interval Rules",
+   "options": "Soleos Review Interval"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 14:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Spaced Repetition Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

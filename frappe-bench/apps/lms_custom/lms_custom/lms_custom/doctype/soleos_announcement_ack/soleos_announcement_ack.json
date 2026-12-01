@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "autoname": "format:AACK-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:52:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "announcement",
+  "employee",
+  "user",
+  "acknowledged_on",
+  "quiz_answer",
+  "quiz_passed",
+  "unique_ack_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "announcement",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Announcement",
+   "options": "Soleos Announcement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "acknowledged_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Acknowledged On"
+  },
+  {
+   "fieldname": "quiz_answer",
+   "fieldtype": "Data",
+   "label": "Quiz Answer"
+  },
+  {
+   "default": "1",
+   "fieldname": "quiz_passed",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Quiz Passed"
+  },
+  {
+   "fieldname": "unique_ack_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "unique": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:52:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Announcement Ack",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "acknowledged_on",
+ "sort_order": "DESC",
+ "states": []
+}

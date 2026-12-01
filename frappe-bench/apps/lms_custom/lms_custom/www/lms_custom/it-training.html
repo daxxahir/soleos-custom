@@ -1,0 +1,230 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 1140px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+
+	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+		<div>
+			<h2 style="margin:0;">{{ _("IT Feature & Frappe App Training") }}</h2>
+			<p class="text-muted" style="margin:4px 0 0;">
+				{% if is_trainer_or_admin %}
+					{{ _("Admin & IT Team Console — Manage Frappe feature courses, due timelines, and track all employees' progress (certificates disabled).") }}
+				{% else %}
+					{{ _("Your Role-Assigned Frappe Feature Courses & Due Timelines") }}
+				{% endif %}
+			</p>
+		</div>
+		<a href="/lms/courses" class="btn btn-primary btn-sm">{{ _("Open Frappe Learning Courses") }}</a>
+	</div>
+
+	{% if can_manage %}
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:16px;">
+		<h4 style="margin-top:0;">{{ _("Add New Frappe / App Feature Course (Auto-Assigns by Role)") }}</h4>
+		<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+			<div>
+				<label style="font-size:12px;">{{ _("Course Title") }}</label>
+				<input id="it-title" type="text" class="form-control input-sm" placeholder="e.g. Frappe ERP Sales Order v16 Update" />
+			</div>
+			<div>
+				<label style="font-size:12px;">{{ _("App / Module") }}</label>
+				<select id="it-app" class="form-control input-sm">
+					<option value="Frappe ERP">Frappe ERP</option>
+					<option value="Frappe CRM">Frappe CRM</option>
+					<option value="Frappe HR">Frappe HR</option>
+					<option value="Frappe LMS">Frappe LMS</option>
+					<option value="Soleos Custom">Soleos Custom</option>
+					<option value="General">General</option>
+				</select>
+			</div>
+			<div>
+				<label style="font-size:12px;">{{ _("Target Roles (comma-separated)") }}</label>
+				<input id="it-roles" type="text" class="form-control input-sm" placeholder="Sales User, Accounts User" list="soleos-roles-datalist" />
+				<datalist id="soleos-roles-datalist">
+					{% for r in roles_list %}<option value="{{ r }}">{% endfor %}
+				</datalist>
+			</div>
+			<div>
+				<label style="font-size:12px;">{{ _("Course Due Date") }}</label>
+				<input id="it-due-date" type="date" class="form-control input-sm" />
+			</div>
+		</div>
+		<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-top:10px;">
+			<div>
+				<label style="font-size:12px;">{{ _("Short Introduction") }}</label>
+				<input id="it-intro" type="text" class="form-control input-sm" placeholder="What new feature/workflow does this cover?" />
+			</div>
+			<div>
+				<label style="font-size:12px;">{{ _("Initial Walkthrough Lesson Content") }}</label>
+				<input id="it-lesson-body" type="text" class="form-control input-sm" placeholder="Step-by-step instructions for employees..." />
+			</div>
+		</div>
+		<div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px; flex-wrap:wrap; gap:8px;">
+			<label style="margin:0; font-weight:normal;"><input id="it-all-emps" type="checkbox" /> {{ _("Assign to ALL active employees") }}</label>
+			<button class="btn btn-success btn-sm" onclick="addItCourse()">{{ _("Create & Auto-Assign Course") }}</button>
+		</div>
+	</div>
+	{% endif %}
+
+	{% if is_trainer_or_admin %}
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:16px;">
+		<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+			<h4 style="margin:0;">{{ _("Courses & Due Timeline Authority") }}</h4>
+			<select id="filter-course" class="form-control input-sm" style="width:auto;" onchange="filterProgress()">
+				<option value="">{{ _("All Courses") }}</option>
+				{% for c in courses %}<option value="{{ c.name }}">{{ c.title }}</option>{% endfor %}
+			</select>
+		</div>
+		<div style="overflow-x:auto;">
+			<table class="table table-bordered table-condensed" style="font-size:13px;">
+				<thead>
+					<tr>
+						<th>{{ _("Course") }}</th>
+						<th>{{ _("App") }}</th>
+						<th>{{ _("Target Roles") }}</th>
+						<th>{{ _("Due Date") }}</th>
+						<th>{{ _("Assigned / Done") }}</th>
+						<th>{{ _("Avg Progress") }}</th>
+						{% if can_manage %}<th>{{ _("Admin Actions") }}</th>{% endif %}
+					</tr>
+				</thead>
+				<tbody>
+					{% for c in courses %}
+					<tr>
+						<td><a href="/lms/courses/{{ c.lms_course }}" target="_blank"><strong>{{ c.title }}</strong></a></td>
+						<td>{{ c.training_app or "-" }}</td>
+						<td>{% if c.assign_to_all_employees %}All Employees{% else %}{{ c.target_roles|join(", ") or "-" }}{% endif %}</td>
+						<td>
+							{% if can_manage %}
+							<div style="display:flex; gap:4px; align-items:center;">
+								<input type="date" id="due-{{ c.name }}" value="{{ c.effective_due_date }}" class="form-control input-xs" style="width:130px;" />
+								<button class="btn btn-xs btn-default" onclick="updateTimeline('{{ c.name }}')">{{ _("Save") }}</button>
+							</div>
+							{% else %}{{ c.effective_due_date }}{% endif %}
+						</td>
+						<td>{{ c.total_assigned }} / {{ c.completed_count }} ({{ c.overdue_count }} overdue)</td>
+						<td><span class="badge badge-info">{{ c.avg_progress }}%</span></td>
+						{% if can_manage %}
+						<td>
+							<button class="btn btn-xs btn-danger" onclick="removeCourse('{{ c.name }}', '{{ c.title|e }}')">{{ _("Remove") }}</button>
+						</td>
+						{% endif %}
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:16px;">
+		<h4 style="margin-top:0;">{{ _("All Employees Training Progress by Course") }}</h4>
+		<div style="overflow-x:auto;">
+			<table class="table table-striped table-condensed" style="font-size:13px;">
+				<thead>
+					<tr>
+						<th>{{ _("Employee") }}</th>
+						<th>{{ _("Role") }}</th>
+						<th>{{ _("Course") }}</th>
+						<th>{{ _("Due Date") }}</th>
+						<th>{{ _("Status") }}</th>
+						<th>{{ _("Progress") }}</th>
+					</tr>
+				</thead>
+				<tbody id="emp-prog-body">
+					{% for p in employee_progress %}
+					<tr data-course="{{ p.soleos_course }}">
+						<td><strong>{{ p.employee_name }}</strong> <span class="text-muted">({{ p.employee }})</span></td>
+						<td>{{ p.role_snapshot or "-" }}</td>
+						<td>{{ p.course_title }}</td>
+						<td>{{ p.due_date or "-" }}</td>
+						<td><span class="badge">{{ p.status }}</span></td>
+						<td>
+							<div style="display:flex; align-items:center; gap:6px;">
+								<div style="width:80px; background:#e2e8f0; height:8px; border-radius:4px; overflow:hidden;">
+									<div style="width:{{ p.progress }}%; background:#0f4c81; height:100%;"></div>
+								</div>
+								<span>{{ p.progress }}%</span>
+							</div>
+						</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+	{% endif %}
+
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+		<h4 style="margin-top:0;">{{ _("My Role-Assigned Courses") }}</h4>
+		{% if my_courses %}
+		<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px;">
+			{% for mc in my_courses %}
+			<div style="padding:12px; border:1px solid #e2e8f0; border-radius:8px;">
+				<div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+					<strong>{{ mc.title }}</strong>
+					<span class="badge badge-info">{{ mc.progress }}%</span>
+				</div>
+				<div class="text-muted" style="font-size:12px; margin:4px 0;">
+					{{ mc.training_app or "General" }} | {{ mc.status }} | {{ _("Due") }}: {{ mc.due_date or "-" }}
+				</div>
+				<p style="font-size:12px; margin:6px 0;">{{ mc.short_introduction }}</p>
+				<a href="{{ mc.lms_url }}" class="btn btn-xs btn-primary">{{ _("Open Course in LMS") }}</a>
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<p class="text-muted">{{ _("No courses are currently assigned to your role.") }}</p>
+		{% endif %}
+	</div>
+</div>
+
+<script>
+function addItCourse() {
+	frappe.call({
+		method: "lms_custom.it_training.create_it_training_course",
+		args: {
+			title: document.getElementById("it-title").value,
+			training_app: document.getElementById("it-app").value,
+			target_roles: document.getElementById("it-roles").value,
+			assign_to_all_employees: document.getElementById("it-all-emps").checked ? 1 : 0,
+			due_date: document.getElementById("it-due-date").value || null,
+			short_introduction: document.getElementById("it-intro").value,
+			lesson_body: document.getElementById("it-lesson-body").value
+		},
+		callback: (r) => {
+			frappe.show_alert({ message: "Course created & assigned to " + (r.message.assigned || 0) + " employees", indicator: "green" });
+			setTimeout(() => location.reload(), 600);
+		}
+	});
+}
+
+function updateTimeline(soleosCourse) {
+	const due = document.getElementById("due-" + soleosCourse).value;
+	frappe.call({
+		method: "lms_custom.it_training.update_course_due_timeline",
+		args: { soleos_course: soleosCourse, new_due_date: due },
+		callback: (r) => {
+			frappe.show_alert({ message: "Updated due date for " + (r.message.updated_assignments || 0) + " assignments", indicator: "green" });
+			setTimeout(() => location.reload(), 500);
+		}
+	});
+}
+
+function removeCourse(soleosCourse, title) {
+	frappe.confirm("Remove course '" + title + "' and its assignments?", () => {
+		frappe.call({
+			method: "lms_custom.it_training.remove_it_training_course",
+			args: { soleos_course: soleosCourse },
+			callback: () => location.reload()
+		});
+	});
+}
+
+function filterProgress() {
+	const val = document.getElementById("filter-course").value;
+	document.querySelectorAll("#emp-prog-body tr").forEach(tr => {
+		tr.style.display = (!val || tr.dataset.course === val) ? "" : "none";
+	});
+}
+</script>
+{% endblock %}

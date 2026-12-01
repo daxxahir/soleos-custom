@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "autoname": "format:VP-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "assignment_title",
+  "course",
+  "media_file",
+  "submission_date",
+  "column_break_rev",
+  "status",
+  "reviewer",
+  "score",
+  "attempt_number",
+  "previous_submission",
+  "section_break_rubric",
+  "rubric_scores_json",
+  "feedback"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assignment_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Pitch Assignment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Related LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "media_file",
+   "fieldtype": "Attach",
+   "label": "Video / Audio Attachment"
+  },
+  {
+   "default": "Today",
+   "fieldname": "submission_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Submission Date"
+  },
+  {
+   "fieldname": "column_break_rev",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Submitted",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Submitted\nUnder Review\nApproved\nResubmission Requested"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User"
+  },
+  {
+   "default": "0",
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Score (%)"
+  },
+  {
+   "default": "1",
+   "fieldname": "attempt_number",
+   "fieldtype": "Int",
+   "label": "Attempt #"
+  },
+  {
+   "fieldname": "previous_submission",
+   "fieldtype": "Link",
+   "label": "Previous Submission",
+   "options": "Soleos Pitch Submission"
+  },
+  {
+   "fieldname": "section_break_rubric",
+   "fieldtype": "Section Break",
+   "label": "Rubric & Feedback"
+  },
+  {
+   "fieldname": "rubric_scores_json",
+   "fieldtype": "Code",
+   "label": "Rubric Scores (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Small Text",
+   "label": "Reviewer Feedback"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Pitch Submission",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "LMS Student"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

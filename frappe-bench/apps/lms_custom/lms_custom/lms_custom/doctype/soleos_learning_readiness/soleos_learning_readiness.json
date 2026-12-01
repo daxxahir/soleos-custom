@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "autoname": "format:RDI-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:48:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "department",
+  "designation",
+  "country",
+  "column_break_scores",
+  "completion_score",
+  "quiz_score",
+  "roleplay_score",
+  "competency_score",
+  "manager_score",
+  "section_break_overall",
+  "overall_score",
+  "scoring_version",
+  "calculated_date",
+  "weights_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Role / Designation",
+   "options": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "column_break_scores",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "completion_score",
+   "fieldtype": "Float",
+   "label": "Completion Score (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "quiz_score",
+   "fieldtype": "Float",
+   "label": "Quiz Score (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "roleplay_score",
+   "fieldtype": "Float",
+   "label": "Role-play / Pitch Score (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "competency_score",
+   "fieldtype": "Float",
+   "label": "Competency Score (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "manager_score",
+   "fieldtype": "Float",
+   "label": "Manager Rating (%)"
+  },
+  {
+   "fieldname": "section_break_overall",
+   "fieldtype": "Section Break",
+   "label": "Calculated Readiness & Traceability"
+  },
+  {
+   "default": "0",
+   "fieldname": "overall_score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Overall Readiness Score (%)"
+  },
+  {
+   "fieldname": "scoring_version",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Scoring Rule Version"
+  },
+  {
+   "default": "Today",
+   "fieldname": "calculated_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Calculated Date"
+  },
+  {
+   "fieldname": "weights_snapshot",
+   "fieldtype": "Code",
+   "label": "Weights Snapshot (JSON)",
+   "options": "JSON"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:48:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Learning Readiness",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "calculated_date",
+ "sort_order": "DESC",
+ "states": []
+}

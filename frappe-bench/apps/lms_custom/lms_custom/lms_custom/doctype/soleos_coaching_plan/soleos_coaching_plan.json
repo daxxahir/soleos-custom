@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "autoname": "format:CCH-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "manager",
+  "session_date",
+  "follow_up_date",
+  "column_break_state",
+  "status",
+  "manager_rating",
+  "outcome",
+  "section_break_plan",
+  "goals",
+  "session_notes",
+  "action_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.reports_to",
+   "fieldname": "manager",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Manager",
+   "options": "Employee"
+  },
+  {
+   "default": "Today",
+   "fieldname": "session_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Coaching Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "follow_up_date",
+   "fieldtype": "Date",
+   "label": "Follow-Up Reminder Date"
+  },
+  {
+   "fieldname": "column_break_state",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nFollow-up Due\nClosed"
+  },
+  {
+   "default": "0",
+   "fieldname": "manager_rating",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Manager Rating (0-100)"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Data",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "section_break_plan",
+   "fieldtype": "Section Break",
+   "label": "Goals, Notes & Action Items"
+  },
+  {
+   "fieldname": "goals",
+   "fieldtype": "Small Text",
+   "label": "Coaching Goals"
+  },
+  {
+   "fieldname": "session_notes",
+   "fieldtype": "Text",
+   "label": "1:1 Session Notes"
+  },
+  {
+   "fieldname": "action_items",
+   "fieldtype": "Small Text",
+   "label": "Action Items"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Coaching Plan",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

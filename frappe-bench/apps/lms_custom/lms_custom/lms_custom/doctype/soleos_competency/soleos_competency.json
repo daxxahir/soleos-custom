@@ -1,0 +1,98 @@
+{
+ "actions": [],
+ "autoname": "field:competency_name",
+ "creation": "2026-11-26 17:48:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "competency_name",
+  "category",
+  "target_level",
+  "column_break_learn",
+  "related_course",
+  "related_program",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "competency_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Competency Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Sales & Pitch",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Sales & Pitch\nTechnical & Product\nCRM & Process\nCommunication & Presence\nCompliance & Brand\nLeadership & Territory"
+  },
+  {
+   "default": "80",
+   "fieldname": "target_level",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Target Score / Level (%)"
+  },
+  {
+   "fieldname": "column_break_learn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "related_course",
+   "fieldtype": "Link",
+   "label": "Remediation LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "related_program",
+   "fieldtype": "Link",
+   "label": "Remediation LMS Program",
+   "options": "LMS Program"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:48:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Competency",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "competency_name",
+ "sort_order": "ASC",
+ "states": []
+}

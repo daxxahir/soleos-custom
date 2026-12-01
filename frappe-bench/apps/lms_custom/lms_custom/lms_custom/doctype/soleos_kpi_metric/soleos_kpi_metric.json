@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "autoname": "field:metric_name",
+ "creation": "2026-11-26 17:48:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "metric_name",
+  "kpi_type",
+  "source_doctype",
+  "definition",
+  "column_break_cohort",
+  "period_start",
+  "period_end",
+  "cohort_department",
+  "cohort_country",
+  "related_competency",
+  "related_course",
+  "section_break_val",
+  "metric_value",
+  "avg_readiness_score",
+  "last_refreshed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "metric_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "KPI Metric Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Deal Conversion Rate (%)",
+   "fieldname": "kpi_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Metric Type",
+   "options": "Deal Conversion Rate (%)\nAverage Deal Size\nAverage Sales Cycle (Days)\nProposal Accuracy (%)"
+  },
+  {
+   "default": "CRM Deal",
+   "fieldname": "source_doctype",
+   "fieldtype": "Data",
+   "label": "Source DocType"
+  },
+  {
+   "fieldname": "definition",
+   "fieldtype": "Small Text",
+   "label": "Metric Definition"
+  },
+  {
+   "fieldname": "column_break_cohort",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start"
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End"
+  },
+  {
+   "fieldname": "cohort_department",
+   "fieldtype": "Link",
+   "label": "Cohort Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "cohort_country",
+   "fieldtype": "Link",
+   "ignore_user_defaults": 1,
+   "label": "Cohort Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "related_competency",
+   "fieldtype": "Link",
+   "label": "Related Competency",
+   "options": "Soleos Competency"
+  },
+  {
+   "fieldname": "related_course",
+   "fieldtype": "Link",
+   "label": "Related LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "section_break_val",
+   "fieldtype": "Section Break",
+   "label": "Latest Refresh"
+  },
+  {
+   "default": "0",
+   "fieldname": "metric_value",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Metric Value",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "avg_readiness_score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Cohort Avg Readiness (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_refreshed_on",
+   "fieldtype": "Datetime",
+   "label": "Last Refreshed On",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:48:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos KPI Metric",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

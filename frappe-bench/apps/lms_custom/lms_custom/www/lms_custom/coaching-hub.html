@@ -1,0 +1,76 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 1080px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<h2 style="margin:0 0 14px;">{{ _("Practice & Coaching Hub") }}</h2>
+
+	<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("AI Role-Play Simulator") }}</h4>
+			<select id="rp-scen" class="form-control input-sm" style="margin-bottom:8px;">
+				{% for s in scenarios %}<option value="{{ s.name }}">{{ s.name }} ({{ s.persona }})</option>{% endfor %}
+			</select>
+			<textarea id="rp-msg" class="form-control input-sm" rows="3" placeholder="{{ _('Enter your sales pitch / objection response...') }}" style="margin-bottom:8px;"></textarea>
+			<button class="btn btn-primary btn-sm" onclick="runRoleplay()">{{ _("Simulate & Score") }}</button>
+			<div id="rp-result" style="margin-top:10px;"></div>
+			<hr />
+			<h5>{{ _("Recent Role-Play Sessions") }}</h5>
+			{% for s in sessions[:6] %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>{{ s.scenario }}</strong> — {{ s.overall_score }}% ({{ s.outcome or s.status }})
+			</div>
+			{% endfor %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Video Pitch & Coaching Plans") }}</h4>
+			<h5>{{ _("Pitch Submissions") }}</h5>
+			{% for p in pitches[:5] %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>{{ p.assignment_title }}</strong> (#{{ p.attempt_number }}) — {{ p.status }} ({{ p.score }}%)
+			</div>
+			{% endfor %}
+			<h5 style="margin-top:14px;">{{ _("Manager Coaching Plans") }}</h5>
+			{% for c in coaching_plans[:5] %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>{{ c.employee }}</strong> — {{ c.status }} | Rating: {{ c.manager_rating }}
+				<div class="text-muted">{{ c.goals }}</div>
+			</div>
+			{% endfor %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Peer Learning Space (Approved)") }}</h4>
+			{% for p in peer_posts %}
+			<div style="padding:8px 0; border-bottom:1px solid #f1f5f9;">
+				<strong>{{ p.title }}</strong> <span class="badge">{{ p.category }}</span>
+				<p class="text-muted" style="font-size:12px; margin:4px 0 0;">{{ p.content }}</p>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+
+<script>
+function runRoleplay() {
+	const scen = document.getElementById("rp-scen").value;
+	const msg = document.getElementById("rp-msg").value;
+	if (!scen || !msg) return;
+	frappe.call({
+		method: "lms_custom.coaching.start_roleplay_session",
+		args: { scenario: scen },
+		callback: (r) => {
+			if (!r.message) return;
+			frappe.call({
+				method: "lms_custom.coaching.submit_roleplay_turn",
+				args: { session_name: r.message.session, learner_message: msg, finish: 1 },
+				callback: (res) => {
+					document.getElementById("rp-result").innerHTML = `<div class="alert alert-info">${frappe.utils.escape_html(res.message.reply)}<br/><strong>Evaluation: ${res.message.evaluation}</strong></div>`;
+				}
+			});
+		}
+	});
+}
+</script>
+{% endblock %}

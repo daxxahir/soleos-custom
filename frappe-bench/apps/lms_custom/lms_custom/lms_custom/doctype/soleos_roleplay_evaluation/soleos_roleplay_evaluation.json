@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "autoname": "format:RPE-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "session",
+  "employee",
+  "overall_score",
+  "review_status",
+  "column_break_meta",
+  "evaluator_type",
+  "model_metadata",
+  "reviewed_by",
+  "section_break_scores",
+  "rubric_scores_json",
+  "feedback"
+ ],
+ "fields": [
+  {
+   "fieldname": "session",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Roleplay Session",
+   "options": "Soleos Roleplay Session",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "session.employee",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overall_score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Overall Score (%)"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Review Status",
+   "options": "Draft\nReviewed\nApproved"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "AI Draft",
+   "fieldname": "evaluator_type",
+   "fieldtype": "Select",
+   "label": "Evaluator Type",
+   "options": "AI Draft\nRubric Rule\nManager"
+  },
+  {
+   "fieldname": "model_metadata",
+   "fieldtype": "Data",
+   "label": "Model / Rule Metadata",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_scores",
+   "fieldtype": "Section Break",
+   "label": "Explainable Rubric Breakdown"
+  },
+  {
+   "fieldname": "rubric_scores_json",
+   "fieldtype": "Code",
+   "label": "Rubric Scores (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Long Text",
+   "label": "Structured Feedback"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Roleplay Evaluation",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

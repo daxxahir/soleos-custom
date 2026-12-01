@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "autoname": "format:LRS-{YYYY}-{#####}",
+ "creation": "2026-11-26 14:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "employee",
+  "course",
+  "quiz",
+  "question",
+  "column_break_state",
+  "last_submission",
+  "last_result",
+  "interval_days",
+  "next_review_date",
+  "review_count",
+  "status",
+  "unique_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "quiz",
+   "fieldtype": "Link",
+   "label": "LMS Quiz",
+   "options": "LMS Quiz"
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "LMS Question",
+   "options": "LMS Question",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_state",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_submission",
+   "fieldtype": "Link",
+   "label": "Last Quiz Submission",
+   "options": "LMS Quiz Submission"
+  },
+  {
+   "default": "Fail",
+   "fieldname": "last_result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Last Result",
+   "options": "Pass\nFail"
+  },
+  {
+   "default": "1",
+   "fieldname": "interval_days",
+   "fieldtype": "Int",
+   "label": "Interval (Days)"
+  },
+  {
+   "fieldname": "next_review_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Next Review Date",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "review_count",
+   "fieldtype": "Int",
+   "label": "Consecutive Pass Count"
+  },
+  {
+   "default": "Scheduled",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Scheduled\nDue\nCompleted\nSnoozed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unique_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Unique Key",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 14:15:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Learning Review Schedule",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "LMS Student"
+  }
+ ],
+ "sort_field": "next_review_date",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

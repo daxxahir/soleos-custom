@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 17:48:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "scoring_version",
+  "completion_weight",
+  "quiz_weight",
+  "roleplay_weight",
+  "competency_weight",
+  "manager_weight"
+ ],
+ "fields": [
+  {
+   "default": "v1.0",
+   "fieldname": "scoring_version",
+   "fieldtype": "Data",
+   "label": "Scoring Rule Version",
+   "reqd": 1
+  },
+  {
+   "default": "25",
+   "fieldname": "completion_weight",
+   "fieldtype": "Float",
+   "label": "Course Completion Weight (%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "quiz_weight",
+   "fieldtype": "Float",
+   "label": "Assessment / Quiz Weight (%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "roleplay_weight",
+   "fieldtype": "Float",
+   "label": "Role-play / Pitch Weight (%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "competency_weight",
+   "fieldtype": "Float",
+   "label": "Competency Assessment Weight (%)"
+  },
+  {
+   "default": "15",
+   "fieldname": "manager_weight",
+   "fieldtype": "Float",
+   "label": "Manager Rating Weight (%)"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 17:48:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Readiness Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

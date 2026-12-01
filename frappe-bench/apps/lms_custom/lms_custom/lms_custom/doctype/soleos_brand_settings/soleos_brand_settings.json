@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 16:17:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "brand_name",
+  "company_logo",
+  "approved_header_banner",
+  "apply_to_templates_by_default",
+  "column_break_colors",
+  "primary_color",
+  "secondary_color",
+  "accent_color",
+  "font_family",
+  "section_break_footer",
+  "approved_footer_text",
+  "approved_footer_html",
+  "custom_template_css"
+ ],
+ "fields": [
+  {
+   "default": "Soleos Energy",
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_logo",
+   "fieldtype": "Attach Image",
+   "label": "Approved Company Logo"
+  },
+  {
+   "fieldname": "approved_header_banner",
+   "fieldtype": "Attach Image",
+   "label": "Approved Header Banner"
+  },
+  {
+   "default": "1",
+   "fieldname": "apply_to_templates_by_default",
+   "fieldtype": "Check",
+   "label": "Apply to Content Templates by Default"
+  },
+  {
+   "fieldname": "column_break_colors",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#0F4C81",
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Brand Color"
+  },
+  {
+   "default": "#F59E0B",
+   "fieldname": "secondary_color",
+   "fieldtype": "Color",
+   "label": "Secondary Brand Color"
+  },
+  {
+   "default": "#10B981",
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Color"
+  },
+  {
+   "default": "Inter, system-ui, sans-serif",
+   "fieldname": "font_family",
+   "fieldtype": "Data",
+   "label": "Font Family"
+  },
+  {
+   "fieldname": "section_break_footer",
+   "fieldtype": "Section Break",
+   "label": "Approved Footer & Template Styling"
+  },
+  {
+   "default": "\u00a9 Soleos Energy \u2014 Approved Training Material",
+   "fieldname": "approved_footer_text",
+   "fieldtype": "Small Text",
+   "label": "Approved Footer Text"
+  },
+  {
+   "fieldname": "approved_footer_html",
+   "fieldtype": "Code",
+   "label": "Approved Footer HTML",
+   "options": "HTML"
+  },
+  {
+   "fieldname": "custom_template_css",
+   "fieldtype": "Code",
+   "label": "Central Template CSS",
+   "options": "CSS"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-26 16:17:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Brand Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Course Creator"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

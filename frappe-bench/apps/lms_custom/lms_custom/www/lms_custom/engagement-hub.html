@@ -1,0 +1,72 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 1080px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<h2 style="margin:0 0 14px;">{{ _("Engagement, Blended Learning & Certifications") }}</h2>
+
+	<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Verified Leaderboard") }}</h4>
+			{% for row in leaderboard %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between;">
+				<div>
+					<strong>{{ loop.index }}. {{ row.employee_name }}</strong>
+					<div class="text-muted" style="font-size:12px;">{{ row.department or "-" }} | {{ row.badges|join(", ") }}</div>
+				</div>
+				<span class="badge badge-primary">{{ row.total_points }} pts</span>
+			</div>
+			{% endfor %}
+			<h5 style="margin-top:14px;">{{ _("Active Team Challenges") }}</h5>
+			{% for ch in challenges %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>{{ ch.challenge_name }}</strong> ({{ ch.goal_points }} pts) — {{ ch.status }}
+			</div>
+			{% endfor %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Broadcast Announcements") }}</h4>
+			{% for a in announcements %}
+			<div style="padding:8px 0; border-bottom:1px solid #f1f5f9;">
+				<strong>{{ a.title }}</strong> <span class="text-muted" style="font-size:12px;">(Due: {{ a.due_date or "-" }})</span>
+				<div style="font-size:13px; margin:4px 0;">{{ a.content }}</div>
+				{% if a.quiz_question %}
+				<div style="display:flex; gap:6px; margin-top:6px;">
+					<input id="ack-{{ a.name }}" type="text" class="form-control input-sm" placeholder="{{ a.quiz_question }}" />
+					<button class="btn btn-xs btn-success" onclick="ackAnn('{{ a.name }}')">{{ _("Acknowledge") }}</button>
+				</div>
+				{% endif %}
+			</div>
+			{% endfor %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Blended Sessions & Certifications") }}</h4>
+			{% for ts in sessions %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>[{{ ts.session_type }}] {{ ts.title }}</strong>
+				<div class="text-muted">{{ ts.start_datetime }} | {{ ts.video_provider }} | {{ ts.location or "" }}</div>
+			</div>
+			{% endfor %}
+			<h5 style="margin-top:14px;">{{ _("Certifications") }}</h5>
+			{% for c in certs[:8] %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>{{ c.certification_name }}</strong> ({{ c.employee }}) — <code>{{ c.verification_code }}</code> ({{ c.status }})
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+
+<script>
+function ackAnn(name) {
+	const ans = document.getElementById("ack-" + name).value;
+	frappe.call({
+		method: "lms_custom.engagement.acknowledge_announcement",
+		args: { announcement_name: name, quiz_answer: ans },
+		callback: () => frappe.show_alert({ message: "{{ _('Acknowledged!') }}", indicator: "green" })
+	});
+}
+</script>
+{% endblock %}

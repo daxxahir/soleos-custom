@@ -1,0 +1,115 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 1120px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+		<div>
+			<h2 style="margin:0;">{{ _("Soleos LMS Dashboard & Analytics") }}</h2>
+			<p class="text-muted" style="margin:4px 0 0;">{{ _("Scope") }}: <strong id="dash-scope">{{ dashboard.scope|title }}</strong></p>
+		</div>
+		<div style="display:flex; flex-wrap:wrap; gap:8px;">
+			<select id="f-dept" class="form-control input-sm" style="width:auto;" onchange="refreshDashboard()">
+				<option value="">{{ _("All Departments") }}</option>
+				{% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+			</select>
+			<select id="f-country" class="form-control input-sm" style="width:auto;" onchange="refreshDashboard()">
+				<option value="">{{ _("All Countries") }}</option>
+				{% for c in countries %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+			</select>
+			<select id="f-desig" class="form-control input-sm" style="width:auto;" onchange="refreshDashboard()">
+				<option value="">{{ _("All Roles") }}</option>
+				{% for r in designations %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+			</select>
+			<select id="f-tenure" class="form-control input-sm" style="width:auto;" onchange="refreshDashboard()">
+				<option value="">{{ _("All Tenure") }}</option>
+				<option value="0-30 Days">0-30 Days</option>
+				<option value="31-60 Days">31-60 Days</option>
+				<option value="61-90 Days">61-90 Days</option>
+				<option value="90+ Days">90+ Days</option>
+				<option value="1+ Year">1+ Year</option>
+			</select>
+		</div>
+	</div>
+
+	<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
+		<div class="card" style="padding:14px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div class="text-muted" style="font-size:12px;">{{ _("Active Learners") }}</div>
+			<h3 id="kpi-learners" style="margin:4px 0 0;">{{ dashboard.summary.learner_count or 0 }}</h3>
+		</div>
+		<div class="card" style="padding:14px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div class="text-muted" style="font-size:12px;">{{ _("Avg Readiness Score") }}</div>
+			<h3 id="kpi-readiness" style="margin:4px 0 0;">{{ dashboard.summary.avg_readiness or 0 }}%</h3>
+		</div>
+		<div class="card" style="padding:14px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div class="text-muted" style="font-size:12px;">{{ _("Open Competency Gaps") }}</div>
+			<h3 id="kpi-gaps" style="margin:4px 0 0;">{{ dashboard.summary.open_competency_gaps or 0 }}</h3>
+		</div>
+		<div class="card" style="padding:14px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div class="text-muted" style="font-size:12px;">{{ _("Expiring / Expired Certs") }}</div>
+			<h3 id="kpi-certs" style="margin:4px 0 0;">{{ dashboard.summary.certs_expiring_or_expired or 0 }}</h3>
+		</div>
+	</div>
+
+	{% if dashboard.kpis %}
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:16px;">
+		<h4 style="margin-top:0;">{{ _("Business Results & CRM Linkage") }}</h4>
+		<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+			{% for k in dashboard.kpis %}
+			<div style="padding:10px; background:#f8fafc; border-radius:6px;">
+				<strong>{{ k.metric_name }}</strong>
+				<div class="text-muted" style="font-size:12px;">{{ k.kpi_type }} | {{ k.cohort_country or "All" }}</div>
+				<div style="font-size:16px; margin-top:4px;"><strong>{{ k.metric_value }}</strong> <span class="text-muted" style="font-size:12px;">(Readiness: {{ k.avg_readiness_score }}%)</span></div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+	{% endif %}
+
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+		<h4 style="margin-top:0;">{{ _("Learner Readiness Breakdown") }}</h4>
+		<div id="dash-table">
+			{% for e in dashboard.employees[:30] %}
+			<div style="display:flex; justify-content:space-between; flex-wrap:wrap; padding:8px 0; border-bottom:1px solid #f1f5f9;">
+				<div>
+					<strong>{{ e.employee_name }}</strong>
+					<div class="text-muted" style="font-size:12px;">{{ e.designation or "-" }} | {{ e.department or "-" }} | {{ e.country or "-" }} | {{ e.tenure_band or "-" }}</div>
+				</div>
+				<span class="badge badge-info">{{ e.readiness }}%</span>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+
+<script>
+function refreshDashboard() {
+	frappe.call({
+		method: "lms_custom.analytics.get_analytics_dashboard",
+		args: {
+			department: document.getElementById("f-dept").value || null,
+			country: document.getElementById("f-country").value || null,
+			designation: document.getElementById("f-desig").value || null,
+			tenure_band: document.getElementById("f-tenure").value || null
+		},
+		callback: (r) => {
+			const d = r.message || {};
+			const s = d.summary || {};
+			document.getElementById("kpi-learners").innerText = s.learner_count || 0;
+			document.getElementById("kpi-readiness").innerText = (s.avg_readiness || 0) + "%";
+			document.getElementById("kpi-gaps").innerText = s.open_competency_gaps || 0;
+			document.getElementById("kpi-certs").innerText = s.certs_expiring_or_expired || 0;
+			document.getElementById("dash-table").innerHTML = (d.employees || []).slice(0, 30).map(e => `
+				<div style="display:flex; justify-content:space-between; flex-wrap:wrap; padding:8px 0; border-bottom:1px solid #f1f5f9;">
+					<div>
+						<strong>${frappe.utils.escape_html(e.employee_name)}</strong>
+						<div class="text-muted" style="font-size:12px;">${frappe.utils.escape_html(e.designation||"-")} | ${frappe.utils.escape_html(e.department||"-")} | ${frappe.utils.escape_html(e.country||"-")} | ${frappe.utils.escape_html(e.tenure_band||"-")}</div>
+					</div>
+					<span class="badge badge-info">${e.readiness}%</span>
+				</div>
+			`).join("") || "<p class='text-muted'>No matching learners.</p>";
+		}
+	});
+}
+</script>
+{% endblock %}

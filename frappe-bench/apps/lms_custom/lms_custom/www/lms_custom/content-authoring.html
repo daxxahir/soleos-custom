@@ -1,0 +1,189 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="soleos-authoring" style="max-width: 1080px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+		<div>
+			<h2 style="margin:0;">{{ _("Soleos Content Authoring") }}</h2>
+			<p class="text-muted" style="margin:4px 0 0;">{{ _("Create structured LMS lessons from reusable templates.") }}</p>
+		</div>
+		<div style="display:flex; gap:8px;">
+			<a href="/lms_custom/ai-authoring" class="btn btn-info btn-sm">{{ _("AI Content Generator") }}</a>
+			<a href="/app/soleos-content-template" class="btn btn-default btn-sm">{{ _("Manage Templates") }}</a>
+		</div>
+	</div>
+
+	<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("1. Create Draft from Template") }}</h4>
+			<div class="form-group">
+				<label>{{ _("Template") }}</label>
+				<select id="ca-template" class="form-control input-sm">
+					{% for t in templates %}
+					<option value="{{ t.name }}">{{ t.template_name }} ({{ t.category }})</option>
+					{% endfor %}
+				</select>
+			</div>
+			<div class="form-group">
+				<label>{{ _("Lesson Title") }}</label>
+				<input id="ca-title" type="text" class="form-control input-sm" placeholder="{{ _('Enter lesson title...') }}" />
+			</div>
+			<div class="form-group">
+				<label>{{ _("Target LMS Course") }}</label>
+				<select id="ca-course" class="form-control input-sm">
+					<option value="">-- {{ _("Optional") }} --</option>
+					{% for c in courses %}
+					<option value="{{ c.name }}">{{ c.title }}</option>
+					{% endfor %}
+				</select>
+			</div>
+			<button class="btn btn-primary btn-sm" onclick="createDraft()">{{ _("Create Draft") }}</button>
+
+			<hr />
+			<h5>{{ _("Your Drafts") }}</h5>
+			<div id="ca-draft-list">
+				{% for d in drafts %}
+				<div style="padding:8px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+					<div>
+						<strong>{{ d.title }}</strong>
+						<div class="text-muted" style="font-size:12px;">{{ d.template or "Custom" }} | {{ d.status }}</div>
+					</div>
+					<button class="btn btn-xs btn-default" onclick="loadDraft('{{ d.name }}')">{{ _("Edit") }}</button>
+				</div>
+				{% endfor %}
+			</div>
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+				<h4 style="margin:0;">{{ _("2. Block Editor & Preview") }}</h4>
+				<span id="ca-status" class="badge badge-light">-</span>
+			</div>
+			<input type="hidden" id="ca-draft-name" />
+			<div id="ca-blocks"></div>
+			<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+				<button class="btn btn-xs btn-default" onclick="addBlock()">+ {{ _("Add Block") }}</button>
+				<button class="btn btn-xs btn-primary" onclick="saveDraft()">{{ _("Save Draft") }}</button>
+				<button class="btn btn-xs btn-info" onclick="previewDraft()">{{ _("Preview") }}</button>
+				<button class="btn btn-xs btn-warning" onclick="submitReview()">{{ _("Submit for Review") }}</button>
+				{% if is_reviewer %}
+				<button class="btn btn-xs btn-success" onclick="approveDraft()">{{ _("Approve") }}</button>
+				<button class="btn btn-xs btn-success" onclick="publishDraft()">{{ _("Publish to LMS") }}</button>
+				{% endif %}
+			</div>
+			<div id="ca-preview" style="margin-top:16px; padding-top:12px; border-top:1px solid #e2e8f0;"></div>
+		</div>
+	</div>
+</div>
+
+<script>
+const BLOCK_TYPES = ["Text", "Image", "Video", "Document", "Quiz Link", "Activity", "Case Study", "Checklist"];
+let currentBlocks = [];
+
+function renderBlockEditor() {
+	const container = document.getElementById("ca-blocks");
+	if (!currentBlocks.length) {
+		container.innerHTML = "<p class='text-muted'>{{ _('Select or create a draft to edit blocks.') }}</p>";
+		return;
+	}
+	container.innerHTML = currentBlocks.map((b, idx) => `
+		<div style="padding:10px; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:8px;">
+			<div style="display:flex; gap:6px; margin-bottom:6px;">
+				<select class="form-control input-sm" style="width:140px;" onchange="currentBlocks[${idx}].block_type=this.value">
+					${BLOCK_TYPES.map(t => `<option value="${t}" ${b.block_type===t?"selected":""}>${t}</option>`).join("")}
+				</select>
+				<input type="text" class="form-control input-sm" placeholder="Heading" value="${frappe.utils.escape_html(b.heading||"")}" oninput="currentBlocks[${idx}].heading=this.value" />
+				<button class="btn btn-xs btn-danger" onclick="currentBlocks.splice(${idx},1);renderBlockEditor();">×</button>
+			</div>
+			<textarea class="form-control input-sm" rows="2" placeholder="Content / checklist lines..." oninput="currentBlocks[${idx}].body=this.value">${frappe.utils.escape_html(b.body||"")}</textarea>
+			<div style="display:flex; gap:6px; margin-top:6px;">
+				<input type="text" class="form-control input-sm" placeholder="Media/Video/Doc URL" value="${frappe.utils.escape_html(b.media_url||"")}" oninput="currentBlocks[${idx}].media_url=this.value" />
+				<input type="text" class="form-control input-sm" placeholder="Quiz ID (if Quiz Link)" value="${frappe.utils.escape_html(b.quiz||"")}" oninput="currentBlocks[${idx}].quiz=this.value" />
+			</div>
+		</div>
+	`).join("");
+}
+
+function createDraft() {
+	frappe.call({
+		method: "lms_custom.authoring.create_draft_from_template",
+		args: {
+			template_name: document.getElementById("ca-template").value,
+			title: document.getElementById("ca-title").value || "Untitled Draft",
+			course: document.getElementById("ca-course").value || null
+		},
+		callback: (r) => { if (r.message) loadDraft(r.message); }
+	});
+}
+
+function loadDraft(name) {
+	frappe.call({
+		method: "frappe.client.get",
+		args: { doctype: "Soleos Content Draft", name: name },
+		callback: (r) => {
+			const doc = r.message;
+			document.getElementById("ca-draft-name").value = doc.name;
+			document.getElementById("ca-status").innerText = doc.status;
+			currentBlocks = doc.blocks || [];
+			renderBlockEditor();
+		}
+	});
+}
+
+function addBlock() {
+	currentBlocks.push({ block_type: "Text", heading: "", body: "" });
+	renderBlockEditor();
+}
+
+function saveDraft() {
+	const name = document.getElementById("ca-draft-name").value;
+	if (!name) return;
+	frappe.call({
+		method: "lms_custom.authoring.save_content_draft",
+		args: { draft_name: name, blocks: currentBlocks },
+		callback: () => frappe.show_alert({ message: "{{ _('Draft saved') }}", indicator: "green" })
+	});
+}
+
+function previewDraft() {
+	const name = document.getElementById("ca-draft-name").value;
+	if (!name) return;
+	frappe.call({
+		method: "lms_custom.authoring.preview_content_draft",
+		args: { draft_name: name },
+		callback: (r) => { document.getElementById("ca-preview").innerHTML = r.message.html; }
+	});
+}
+
+function submitReview() {
+	const name = document.getElementById("ca-draft-name").value;
+	if (!name) return;
+	frappe.call({
+		method: "lms_custom.authoring.submit_draft_for_review",
+		args: { draft_name: name },
+		callback: (r) => { document.getElementById("ca-status").innerText = r.message.status; }
+	});
+}
+
+function approveDraft() {
+	const name = document.getElementById("ca-draft-name").value;
+	if (!name) return;
+	frappe.call({
+		method: "lms_custom.authoring.review_content_draft",
+		args: { draft_name: name, decision: "Approved" },
+		callback: (r) => { document.getElementById("ca-status").innerText = r.message.status; }
+	});
+}
+
+function publishDraft() {
+	const name = document.getElementById("ca-draft-name").value;
+	if (!name) return;
+	frappe.call({
+		method: "lms_custom.authoring.publish_draft_to_lesson",
+		args: { draft_name: name },
+		callback: (r) => { document.getElementById("ca-status").innerText = r.message.status; }
+	});
+}
+</script>
+{% endblock %}

@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "autoname": "field:scenario_name",
+ "creation": "2026-11-26 17:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "scenario_name",
+  "persona",
+  "difficulty",
+  "skill_tags",
+  "column_break_meta",
+  "module_reference",
+  "language",
+  "enabled",
+  "section_break_prompt",
+  "objective",
+  "context_prompt",
+  "rubric_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "scenario_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Scenario Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "persona",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Persona",
+   "reqd": 1
+  },
+  {
+   "default": "Intermediate",
+   "fieldname": "difficulty",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Difficulty",
+   "options": "Beginner\nIntermediate\nAdvanced"
+  },
+  {
+   "fieldname": "skill_tags",
+   "fieldtype": "Data",
+   "label": "Skill Tags"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "module_reference",
+   "fieldtype": "Link",
+   "label": "Related LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "default": "en",
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "section_break_prompt",
+   "fieldtype": "Section Break",
+   "label": "Scenario Context & Scoring Rubric"
+  },
+  {
+   "fieldname": "objective",
+   "fieldtype": "Small Text",
+   "label": "Learning Objective",
+   "reqd": 1
+  },
+  {
+   "fieldname": "context_prompt",
+   "fieldtype": "Long Text",
+   "label": "Scenario Context & Persona Instructions"
+  },
+  {
+   "fieldname": "rubric_json",
+   "fieldtype": "Code",
+   "label": "Scoring Rubric (JSON)",
+   "options": "JSON"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Roleplay Scenario",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Course Creator"
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  },
+  {
+   "read": 1,
+   "role": "LMS Student"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

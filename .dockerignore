@@ -1,0 +1,17 @@
+# Ignore everything in the home directory except Docker config and custom apps
+*
+!docker/
+!frappe-bench/
+frappe-bench/*
+!frappe-bench/apps/
+frappe-bench/apps/*
+!frappe-bench/apps/crm_custom/
+!frappe-bench/apps/lms_custom/
+
+# Exclude local secrets, git metadata, and python caches
+docker/.env
+**/.git
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.log

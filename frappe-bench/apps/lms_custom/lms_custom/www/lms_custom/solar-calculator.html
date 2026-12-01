@@ -1,0 +1,75 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 980px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<h2 style="margin:0 0 14px;">{{ _("Solar Project Cost Calculator (Module 36)") }}</h2>
+
+	<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap:16px;">
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Project Inputs") }}</h4>
+			<div class="form-group"><label>{{ _("Scenario Name") }}</label><input id="sc-name" type="text" class="form-control input-sm" value="Commercial 50kW Rooftop" /></div>
+			<div class="form-group"><label>{{ _("System Size (kW)") }}</label><input id="sc-kw" type="number" class="form-control input-sm" value="50" /></div>
+			<div class="form-group"><label>{{ _("Subsidy (%)") }}</label><input id="sc-sub" type="number" class="form-control input-sm" value="0" /></div>
+			<div class="form-group"><label>{{ _("Target Margin (%)") }}</label><input id="sc-margin" type="number" class="form-control input-sm" value="{{ assumptions.target_margin_percent }}" /></div>
+			<label><input id="sc-nm" type="checkbox" checked /> {{ _("Net Metering Enabled") }}</label><br/>
+			<label><input id="sc-fin" type="checkbox" /> {{ _("Include Financing EMI") }}</label>
+			<div style="display:flex; gap:8px; margin-top:12px;">
+				<button class="btn btn-primary btn-sm" onclick="calcSolar()">{{ _("Calculate") }}</button>
+				<button class="btn btn-success btn-sm" onclick="saveSolar()">{{ _("Save Scenario") }}</button>
+			</div>
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Calculated Outputs") }}</h4>
+			<div id="sc-output" class="text-muted">{{ _("Click Calculate to view cost/watt, margin, payback & ROI.") }}</div>
+			<hr />
+			<h5>{{ _("Saved Scenarios") }}</h5>
+			{% for s in scenarios %}
+			<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
+				<strong>{{ s.scenario_name }}</strong> ({{ s.system_size_kw }} kW) — Price: {{ s.selling_price }} | Payback: {{ s.payback_years }}y | {{ s.margin_alert }}
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+
+<script>
+function getArgs() {
+	return {
+		scenario_name: document.getElementById("sc-name").value,
+		system_size_kw: document.getElementById("sc-kw").value,
+		subsidy_percent: document.getElementById("sc-sub").value,
+		margin_percent: document.getElementById("sc-margin").value,
+		net_metering_enabled: document.getElementById("sc-nm").checked ? 1 : 0,
+		financing_enabled: document.getElementById("sc-fin").checked ? 1 : 0
+	};
+}
+function calcSolar() {
+	const args = getArgs(); delete args.scenario_name;
+	frappe.call({
+		method: "lms_custom.solar_calculator.calculate_solar_project_cost",
+		args: args,
+		callback: (r) => {
+			const m = r.message;
+			document.getElementById("sc-output").innerHTML = `
+				<div><strong>Total Cost:</strong> ${m.currency} ${m.total_cost} (${m.cost_per_watt}/W)</div>
+				<div><strong>Selling Price:</strong> ${m.currency} ${m.selling_price}</div>
+				<div><strong>Net Customer Outlay:</strong> ${m.currency} ${m.net_customer_price}</div>
+				<div><strong>Annual Savings:</strong> ${m.currency} ${m.annual_savings}</div>
+				<div><strong>Payback:</strong> ${m.payback_years} yrs | <strong>ROI:</strong> ${m.roi_percent}%</div>
+				<div><strong>Monthly EMI:</strong> ${m.currency} ${m.monthly_emi}</div>
+				<div><strong>Margin Status:</strong> ${frappe.utils.escape_html(m.margin_alert)}</div>
+			`;
+		}
+	});
+}
+function saveSolar() {
+	frappe.call({
+		method: "lms_custom.solar_calculator.save_solar_scenario",
+		args: getArgs(),
+		callback: () => location.reload()
+	});
+}
+</script>
+{% endblock %}

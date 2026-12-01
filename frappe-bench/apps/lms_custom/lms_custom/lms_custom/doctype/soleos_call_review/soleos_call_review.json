@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "autoname": "format:CALR-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:45:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "call_date",
+  "customer_reference",
+  "consent_obtained",
+  "consent_recorded_on",
+  "column_break_meta",
+  "reviewer",
+  "review_status",
+  "retention_until",
+  "is_best_practice",
+  "section_break_media",
+  "recording_reference",
+  "transcript_excerpt",
+  "coaching_moments"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "call_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Call Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_reference",
+   "fieldtype": "Data",
+   "label": "Customer / Deal Reference"
+  },
+  {
+   "default": "0",
+   "fieldname": "consent_obtained",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Participant Consent Obtained",
+   "reqd": 1
+  },
+  {
+   "fieldname": "consent_recorded_on",
+   "fieldtype": "Datetime",
+   "label": "Consent Recorded On"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User"
+  },
+  {
+   "default": "Pending Review",
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Review Status",
+   "options": "Pending Review\nReviewed\nArchived\nPurged"
+  },
+  {
+   "fieldname": "retention_until",
+   "fieldtype": "Date",
+   "label": "Retention Until"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_best_practice",
+   "fieldtype": "Check",
+   "label": "Mark as Best-Practice Example"
+  },
+  {
+   "fieldname": "section_break_media",
+   "fieldtype": "Section Break",
+   "label": "Recording & Coaching Moments (Consent-Gated)"
+  },
+  {
+   "fieldname": "recording_reference",
+   "fieldtype": "Data",
+   "label": "Recording URL / Reference"
+  },
+  {
+   "fieldname": "transcript_excerpt",
+   "fieldtype": "Long Text",
+   "label": "Transcript Excerpt"
+  },
+  {
+   "fieldname": "coaching_moments",
+   "fieldtype": "Small Text",
+   "label": "Coaching Moments & Takeaways"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Call Review",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

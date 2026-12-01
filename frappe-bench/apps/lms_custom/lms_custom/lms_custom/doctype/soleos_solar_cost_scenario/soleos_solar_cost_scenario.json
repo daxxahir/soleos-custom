@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "autoname": "format:SOLC-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:58:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "scenario_name",
+  "employee",
+  "system_size_kw",
+  "subsidy_percent",
+  "margin_percent",
+  "net_metering_enabled",
+  "financing_enabled",
+  "column_break_outputs",
+  "total_cost",
+  "cost_per_watt",
+  "selling_price",
+  "net_customer_price",
+  "payback_years",
+  "roi_percent",
+  "monthly_emi",
+  "margin_alert",
+  "assumptions_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "scenario_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Scenario Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Learner / Employee",
+   "options": "Employee"
+  },
+  {
+   "default": "10",
+   "fieldname": "system_size_kw",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "System Size (kW)",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "subsidy_percent",
+   "fieldtype": "Float",
+   "label": "Subsidy (%)"
+  },
+  {
+   "default": "18",
+   "fieldname": "margin_percent",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Target Margin (%)"
+  },
+  {
+   "default": "1",
+   "fieldname": "net_metering_enabled",
+   "fieldtype": "Check",
+   "label": "Net Metering Enabled"
+  },
+  {
+   "default": "0",
+   "fieldname": "financing_enabled",
+   "fieldtype": "Check",
+   "label": "Include Financing EMI"
+  },
+  {
+   "fieldname": "column_break_outputs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_cost",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Cost (incl. Tax)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "cost_per_watt",
+   "fieldtype": "Float",
+   "label": "Cost per Watt",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_price",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Selling Price",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_customer_price",
+   "fieldtype": "Float",
+   "label": "Net Customer Outlay (After Subsidy)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "payback_years",
+   "fieldtype": "Float",
+   "label": "Payback (Years)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "roi_percent",
+   "fieldtype": "Float",
+   "label": "Annual ROI (%)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "monthly_emi",
+   "fieldtype": "Float",
+   "label": "Monthly Financing EMI",
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_alert",
+   "fieldtype": "Data",
+   "label": "Margin Guardrail Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assumptions_snapshot",
+   "fieldtype": "Code",
+   "label": "Auditable Inputs & Assumptions (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:58:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Solar Cost Scenario",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "LMS Student"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

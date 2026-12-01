@@ -1,0 +1,263 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"h1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Soleos Learning Management System</b></span>\",\"col\":12}},{\"id\":\"s1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Main LMS Portal\",\"col\":3}},{\"id\":\"s2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Soleos LMS Dashboard\",\"col\":3}},{\"id\":\"s3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Soleos Courses\",\"col\":3}},{\"id\":\"s4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"My Learning Hub\",\"col\":3}},{\"id\":\"s5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Practice & Coaching\",\"col\":3}},{\"id\":\"s6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Engagement & Events\",\"col\":3}},{\"id\":\"s7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Solar Cost Calculator\",\"col\":3}},{\"id\":\"s8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Collateral Library\",\"col\":3}},{\"id\":\"sp1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Learning Engine & Courses\",\"col\":4}},{\"id\":\"c2\",\"type\":\"card\",\"data\":{\"card_name\":\"Content, Coaching & Analytics\",\"col\":4}},{\"id\":\"c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Engagement, Integrations & Settings\",\"col\":4}}]",
+ "creation": "2026-11-26 18:05:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "education",
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Soleos LMS",
+ "links": [
+  {
+   "label": "Learning Engine & Courses",
+   "type": "Card Break"
+  },
+  {
+   "label": "Soleos Course",
+   "link_to": "Soleos Course",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "LMS Course",
+   "link_to": "LMS Course",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "LMS Program",
+   "link_to": "LMS Program",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Learning Path Rule",
+   "link_to": "Soleos Learning Path Rule",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Learning Path Assignment",
+   "link_to": "Soleos Learning Path Assignment",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Onboarding Plan",
+   "link_to": "Soleos Onboarding Plan",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Onboarding Milestone",
+   "link_to": "Soleos Onboarding Milestone",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Learning Review Schedule",
+   "link_to": "Soleos Learning Review Schedule",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Content, Coaching & Analytics",
+   "type": "Card Break"
+  },
+  {
+   "label": "Soleos Content Template",
+   "link_to": "Soleos Content Template",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Content Draft",
+   "link_to": "Soleos Content Draft",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos AI Content Draft",
+   "link_to": "Soleos AI Content Draft",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Training Collateral",
+   "link_to": "Soleos Training Collateral",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Roleplay Scenario",
+   "link_to": "Soleos Roleplay Scenario",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Roleplay Session",
+   "link_to": "Soleos Roleplay Session",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Pitch Submission",
+   "link_to": "Soleos Pitch Submission",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Coaching Plan",
+   "link_to": "Soleos Coaching Plan",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Competency",
+   "link_to": "Soleos Competency",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Learning Readiness",
+   "link_to": "Soleos Learning Readiness",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Employee Certification",
+   "link_to": "Soleos Employee Certification",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Engagement, Integrations & Settings",
+   "type": "Card Break"
+  },
+  {
+   "label": "Soleos Point Ledger",
+   "link_to": "Soleos Point Ledger",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Announcement",
+   "link_to": "Soleos Announcement",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Training Session",
+   "link_to": "Soleos Training Session",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos CRM Stage Rule",
+   "link_to": "Soleos CRM Stage Rule",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Solar Cost Scenario",
+   "link_to": "Soleos Solar Cost Scenario",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Brand Settings",
+   "link_to": "Soleos Brand Settings",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos AI Settings",
+   "link_to": "Soleos AI Settings",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Readiness Settings",
+   "link_to": "Soleos Readiness Settings",
+   "link_type": "DocType",
+   "type": "Link"
+  },
+  {
+   "label": "Soleos Solar Cost Assumptions",
+   "link_to": "Soleos Solar Cost Assumptions",
+   "link_type": "DocType",
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-26 18:05:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos LMS",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 25.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "label": "Main LMS Portal",
+   "type": "URL",
+   "url": "/lms"
+  },
+  {
+   "color": "Teal",
+   "label": "IT Training & Progress",
+   "type": "URL",
+   "url": "/lms_custom/it-training"
+  },
+  {
+   "color": "Green",
+   "label": "Soleos LMS Dashboard",
+   "type": "URL",
+   "url": "/lms_custom/lms-dashboard"
+  },
+  {
+   "color": "Orange",
+   "label": "Soleos Courses",
+   "link_to": "Soleos Course",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "label": "My Learning Hub",
+   "type": "URL",
+   "url": "/lms_custom/my-learning"
+  },
+  {
+   "color": "Purple",
+   "label": "Practice & Coaching",
+   "type": "URL",
+   "url": "/lms_custom/coaching-hub"
+  },
+  {
+   "color": "Yellow",
+   "label": "Engagement & Events",
+   "type": "URL",
+   "url": "/lms_custom/engagement-hub"
+  },
+  {
+   "color": "Red",
+   "label": "Solar Cost Calculator",
+   "type": "URL",
+   "url": "/lms_custom/solar-calculator"
+  },
+  {
+   "color": "Gray",
+   "label": "Collateral Library",
+   "type": "URL",
+   "url": "/lms_custom/collateral-library"
+  }
+ ],
+ "title": "Soleos LMS"
+}

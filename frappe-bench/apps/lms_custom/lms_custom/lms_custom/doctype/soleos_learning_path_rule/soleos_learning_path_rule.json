@@ -1,0 +1,193 @@
+{
+ "actions": [],
+ "autoname": "field:rule_name",
+ "creation": "2026-11-26 14:10:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_name",
+  "enabled",
+  "priority",
+  "column_break_target",
+  "program",
+  "course",
+  "due_days",
+  "auto_enroll_lms",
+  "create_onboarding_plan",
+  "section_break_criteria",
+  "designation",
+  "role",
+  "department",
+  "column_break_criteria_2",
+  "country",
+  "tenure_band",
+  "competency_tag"
+ ],
+ "fields": [
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Rule Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "10",
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Priority"
+  },
+  {
+   "fieldname": "column_break_target",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "LMS Program",
+   "options": "LMS Program"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "default": "30",
+   "fieldname": "due_days",
+   "fieldtype": "Int",
+   "label": "Due Days"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_enroll_lms",
+   "fieldtype": "Check",
+   "label": "Auto Enroll in LMS"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_onboarding_plan",
+   "fieldtype": "Check",
+   "label": "Create 30/60/90 Onboarding Plan"
+  },
+  {
+   "fieldname": "section_break_criteria",
+   "fieldtype": "Section Break",
+   "label": "Assignment Criteria (Leave blank for Any)"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "ignore_user_defaults": 1,
+   "in_standard_filter": 1,
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "ignore_user_defaults": 1,
+   "label": "User Role",
+   "options": "Role"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "ignore_user_defaults": 1,
+   "in_standard_filter": 1,
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "column_break_criteria_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "ignore_user_defaults": 1,
+   "in_standard_filter": 1,
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "tenure_band",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Tenure Band",
+   "options": "\n0-30 Days\n31-60 Days\n61-90 Days\n90+ Days\n1+ Year"
+  },
+  {
+   "fieldname": "competency_tag",
+   "fieldtype": "Data",
+   "label": "Competency Tag"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 14:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Learning Path Rule",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "HR User"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Course Creator"
+  }
+ ],
+ "sort_field": "priority",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

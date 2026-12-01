@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "creation": "2026-11-26 14:42:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "block_type",
+  "heading",
+  "is_required",
+  "instructions",
+  "default_content"
+ ],
+ "fields": [
+  {
+   "default": "Text",
+   "fieldname": "block_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Block Type",
+   "options": "Text\nImage\nVideo\nDocument\nQuiz Link\nActivity\nCase Study\nChecklist",
+   "reqd": 1
+  },
+  {
+   "fieldname": "heading",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Default Heading"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_required",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Required"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "label": "Author Instructions"
+  },
+  {
+   "fieldname": "default_content",
+   "fieldtype": "Text",
+   "label": "Default Content / Prompt"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-26 14:42:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Content Template Block",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "idx",
+ "sort_order": "ASC",
+ "states": []
+}

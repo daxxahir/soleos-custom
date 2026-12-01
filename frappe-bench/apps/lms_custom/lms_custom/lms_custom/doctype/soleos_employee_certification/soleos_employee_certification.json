@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "autoname": "format:CERT-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:48:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "certification_name",
+  "course",
+  "verification_code",
+  "column_break_dates",
+  "issue_date",
+  "expiry_date",
+  "status",
+  "evidence",
+  "renewal_assignment",
+  "last_reminder_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "certification_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Certification Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "label": "Related LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "verification_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Verification Code",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Issue Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expiry Date"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nExpiring Soon\nExpired\nRevoked"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Small Text",
+   "label": "Evidence / LMS Certificate"
+  },
+  {
+   "fieldname": "renewal_assignment",
+   "fieldtype": "Link",
+   "label": "Renewal Assignment",
+   "options": "Soleos Learning Path Assignment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reminder_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Reminder Date",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:48:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Employee Certification",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "expiry_date",
+ "sort_order": "ASC",
+ "states": []
+}

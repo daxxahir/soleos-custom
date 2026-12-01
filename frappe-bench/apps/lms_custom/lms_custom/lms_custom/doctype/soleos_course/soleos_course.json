@@ -1,0 +1,222 @@
+{
+ "actions": [],
+ "autoname": "format:SC-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:24:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "training_app",
+  "feature_release_tag",
+  "category",
+  "published",
+  "status",
+  "column_break_meta",
+  "soleos_language",
+  "soleos_estimated_minutes",
+  "tags",
+  "lms_course",
+  "section_break_assignment",
+  "auto_assign_by_role",
+  "assign_to_all_employees",
+  "default_due_days",
+  "due_date",
+  "target_roles",
+  "section_break_content",
+  "short_introduction",
+  "description",
+  "image",
+  "video_link"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Course Title",
+   "reqd": 1
+  },
+  {
+   "default": "Frappe ERP",
+   "fieldname": "training_app",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "App / Module",
+   "options": "Frappe ERP\nFrappe CRM\nFrappe HR\nFrappe LMS\nSoleos Custom\nGeneral"
+  },
+  {
+   "fieldname": "feature_release_tag",
+   "fieldtype": "Data",
+   "label": "Feature / Release Tag"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "LMS Category"
+  },
+  {
+   "default": "1",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Published in LMS"
+  },
+  {
+   "default": "Approved",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "In Progress\nUnder Review\nApproved"
+  },
+  {
+   "fieldname": "column_break_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "en",
+   "fieldname": "soleos_language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language"
+  },
+  {
+   "fieldname": "soleos_estimated_minutes",
+   "fieldtype": "Int",
+   "label": "Estimated Duration (Minutes)"
+  },
+  {
+   "fieldname": "tags",
+   "fieldtype": "Data",
+   "label": "Tags"
+  },
+  {
+   "fieldname": "lms_course",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Linked LMS Course",
+   "options": "LMS Course",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_assignment",
+   "fieldtype": "Section Break",
+   "label": "Role-Based Auto-Assignment & Due Timeline (No Certificates)"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_assign_by_role",
+   "fieldtype": "Check",
+   "label": "Auto-Assign to Matching Employees"
+  },
+  {
+   "default": "0",
+   "fieldname": "assign_to_all_employees",
+   "fieldtype": "Check",
+   "label": "Assign to All Active Employees"
+  },
+  {
+   "default": "14",
+   "fieldname": "default_due_days",
+   "fieldtype": "Int",
+   "label": "Default Due Timeline (Days)"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Course Due Date"
+  },
+  {
+   "fieldname": "target_roles",
+   "fieldtype": "Table",
+   "label": "Target Employee Roles",
+   "options": "Soleos Course Target Role"
+  },
+  {
+   "fieldname": "section_break_content",
+   "fieldtype": "Section Break",
+   "label": "Course Content & Media"
+  },
+  {
+   "fieldname": "short_introduction",
+   "fieldtype": "Small Text",
+   "label": "Short Introduction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Course Image"
+  },
+  {
+   "fieldname": "video_link",
+   "fieldtype": "Data",
+   "label": "Preview Video Link"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-27 11:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Course",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Soleos IT Trainer",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Course Creator",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "HR Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

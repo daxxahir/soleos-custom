@@ -1,0 +1,163 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 1080px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+		<div>
+			<h2 style="margin:0;">{{ _("Soleos AI Content Generator") }}</h2>
+			<p class="text-muted" style="margin:4px 0 0;">{{ _("Generate draft lessons and quizzes from source documents (review & approval required before publishing).") }}</p>
+		</div>
+		<a href="/lms_custom/content-authoring" class="btn btn-default btn-sm">{{ _("Back to Content Authoring") }}</a>
+	</div>
+
+	<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("1. Source & Generation") }}</h4>
+			<div class="form-group">
+				<label>{{ _("Target LMS Course") }}</label>
+				<select id="ai-course" class="form-control input-sm">
+					<option value="">-- {{ _("Optional") }} --</option>
+					{% for c in courses %}
+					<option value="{{ c.name }}">{{ c.title }}</option>
+					{% endfor %}
+				</select>
+			</div>
+			<div class="form-group">
+				<label>{{ _("Source File URL (or paste text below)") }}</label>
+				<input id="ai-file-url" type="text" class="form-control input-sm" placeholder="/files/manual.pdf" />
+			</div>
+			<div class="form-group">
+				<label>{{ _("Source Text") }}</label>
+				<textarea id="ai-source-text" class="form-control input-sm" rows="4" placeholder="{{ _('Paste source text if not using a file...') }}"></textarea>
+			</div>
+			<button class="btn btn-primary btn-sm" onclick="createAndGenerate()">{{ _("Create & Generate Draft") }}</button>
+
+			<hr />
+			<h5>{{ _("AI Drafts") }}</h5>
+			{% for d in ai_drafts %}
+			<div style="padding:8px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
+				<div>
+					<strong>{{ d.lesson_title or d.name }}</strong>
+					<div class="text-muted" style="font-size:12px;">{{ d.status }} | {{ d.generation_status }}</div>
+				</div>
+				<button class="btn btn-xs btn-default" onclick="loadAiDraft('{{ d.name }}')">{{ _("Open") }}</button>
+			</div>
+			{% endfor %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+				<h4 style="margin:0;">{{ _("2. Review & Edit Draft") }}</h4>
+				<span id="ai-status" class="badge badge-light">-</span>
+			</div>
+			<input type="hidden" id="ai-draft-name" />
+			<div class="form-group">
+				<label>{{ _("Lesson Title") }}</label>
+				<input id="ai-lesson-title" type="text" class="form-control input-sm" />
+			</div>
+			<div class="form-group">
+				<label>{{ _("Learning Objectives") }}</label>
+				<textarea id="ai-objectives" class="form-control input-sm" rows="2"></textarea>
+			</div>
+			<div class="form-group">
+				<label>{{ _("Lesson Summary") }}</label>
+				<textarea id="ai-summary" class="form-control input-sm" rows="2"></textarea>
+			</div>
+			<div class="form-group">
+				<label>{{ _("Lesson Content (Markdown)") }}</label>
+				<textarea id="ai-content" class="form-control input-sm" rows="5"></textarea>
+			</div>
+			<div class="form-group">
+				<label>{{ _("Quiz Questions (JSON)") }}</label>
+				<textarea id="ai-quiz-json" class="form-control input-sm" rows="4"></textarea>
+			</div>
+			<div style="display:flex; flex-wrap:wrap; gap:8px;">
+				<button class="btn btn-xs btn-primary" onclick="saveAiEdits()">{{ _("Save Edits") }}</button>
+				<button class="btn btn-xs btn-warning" onclick="submitAiReview()">{{ _("Submit for Review") }}</button>
+				{% if is_reviewer %}
+				<button class="btn btn-xs btn-success" onclick="approveAiDraft()">{{ _("Approve") }}</button>
+				<button class="btn btn-xs btn-success" onclick="publishAiDraft()">{{ _("Publish to LMS") }}</button>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+function createAndGenerate() {
+	frappe.call({
+		method: "lms_custom.ai_authoring.create_ai_draft",
+		args: {
+			source_file: document.getElementById("ai-file-url").value || null,
+			source_text: document.getElementById("ai-source-text").value || null,
+			course: document.getElementById("ai-course").value || null
+		},
+		callback: (r) => {
+			if (!r.message) return;
+			frappe.call({
+				method: "lms_custom.ai_authoring.generate_ai_draft_content",
+				args: { draft_name: r.message },
+				callback: () => loadAiDraft(r.message)
+			});
+		}
+	});
+}
+
+function loadAiDraft(name) {
+	frappe.call({
+		method: "frappe.client.get",
+		args: { doctype: "Soleos AI Content Draft", name: name },
+		callback: (r) => {
+			const d = r.message;
+			document.getElementById("ai-draft-name").value = d.name;
+			document.getElementById("ai-status").innerText = d.status;
+			document.getElementById("ai-lesson-title").value = d.lesson_title || "";
+			document.getElementById("ai-objectives").value = d.learning_objectives || "";
+			document.getElementById("ai-summary").value = d.lesson_summary || "";
+			document.getElementById("ai-content").value = d.lesson_content || "";
+			document.getElementById("ai-quiz-json").value = d.quiz_questions_json || "[]";
+		}
+	});
+}
+
+function saveAiEdits() {
+	frappe.call({
+		method: "lms_custom.ai_authoring.edit_ai_draft",
+		args: {
+			draft_name: document.getElementById("ai-draft-name").value,
+			lesson_title: document.getElementById("ai-lesson-title").value,
+			learning_objectives: document.getElementById("ai-objectives").value,
+			lesson_summary: document.getElementById("ai-summary").value,
+			lesson_content: document.getElementById("ai-content").value,
+			quiz_questions_json: document.getElementById("ai-quiz-json").value
+		},
+		callback: () => frappe.show_alert({ message: "{{ _('AI draft updated') }}", indicator: "green" })
+	});
+}
+
+function submitAiReview() {
+	frappe.call({
+		method: "lms_custom.ai_authoring.submit_ai_draft_for_review",
+		args: { draft_name: document.getElementById("ai-draft-name").value },
+		callback: (r) => { document.getElementById("ai-status").innerText = r.message.status; }
+	});
+}
+
+function approveAiDraft() {
+	frappe.call({
+		method: "lms_custom.ai_authoring.approve_ai_draft",
+		args: { draft_name: document.getElementById("ai-draft-name").value, decision: "Approved" },
+		callback: (r) => { document.getElementById("ai-status").innerText = r.message.status; }
+	});
+}
+
+function publishAiDraft() {
+	frappe.call({
+		method: "lms_custom.ai_authoring.publish_ai_draft",
+		args: { draft_name: document.getElementById("ai-draft-name").value },
+		callback: (r) => { document.getElementById("ai-status").innerText = r.message.status; }
+	});
+}
+</script>
+{% endblock %}

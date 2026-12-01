@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "autoname": "field:challenge_name",
+ "creation": "2026-11-26 17:52:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "challenge_name",
+  "start_date",
+  "end_date",
+  "goal_points",
+  "target_audience",
+  "status",
+  "rules_summary"
+ ],
+ "fields": [
+  {
+   "fieldname": "challenge_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Challenge Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "default": "150",
+   "fieldname": "goal_points",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Target Points"
+  },
+  {
+   "default": "All Teams",
+   "fieldname": "target_audience",
+   "fieldtype": "Data",
+   "label": "Target Audience"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Upcoming\nActive\nCompleted"
+  },
+  {
+   "fieldname": "rules_summary",
+   "fieldtype": "Small Text",
+   "label": "Rules & Rewards"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:52:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Learning Challenge",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Moderator"
+  },
+  {
+   "read": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "start_date",
+ "sort_order": "DESC",
+ "states": []
+}

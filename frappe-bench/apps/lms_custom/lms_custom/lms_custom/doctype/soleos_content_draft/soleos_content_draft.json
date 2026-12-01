@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "autoname": "format:SCD-{YYYY}-{#####}",
+ "creation": "2026-11-26 14:42:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "template",
+  "author",
+  "status",
+  "column_break_target",
+  "course",
+  "chapter",
+  "target_lesson",
+  "section_break_blocks",
+  "blocks",
+  "section_break_review",
+  "reviewer",
+  "review_date",
+  "expiry_date",
+  "review_status",
+  "last_reviewed_on",
+  "last_review_reminder_date",
+  "last_expiry_reminder_date",
+  "review_notes",
+  "rendered_markdown"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Content Template",
+   "options": "Soleos Content Template"
+  },
+  {
+   "default": "__user",
+   "fieldname": "author",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Author",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nUnder Review\nApproved\nRejected\nPublished",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_target",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Target LMS Course",
+   "options": "LMS Course"
+  },
+  {
+   "fieldname": "chapter",
+   "fieldtype": "Link",
+   "label": "Target Course Chapter",
+   "options": "Course Chapter"
+  },
+  {
+   "fieldname": "target_lesson",
+   "fieldtype": "Link",
+   "label": "Published Course Lesson",
+   "options": "Course Lesson",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_blocks",
+   "fieldtype": "Section Break",
+   "label": "Content Blocks"
+  },
+  {
+   "fieldname": "blocks",
+   "fieldtype": "Table",
+   "label": "Blocks",
+   "options": "Soleos Content Draft Block"
+  },
+  {
+   "fieldname": "section_break_review",
+   "fieldtype": "Section Break",
+   "label": "Review & Rendered Output"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Reviewer",
+   "options": "User"
+  },
+  {
+   "fieldname": "review_date",
+   "fieldtype": "Date",
+   "label": "Review Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "default": "Up to Date",
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Review Status",
+   "options": "Up to Date\nReview Approaching\nReview Due\nExpired\nArchived"
+  },
+  {
+   "fieldname": "last_reviewed_on",
+   "fieldtype": "Date",
+   "label": "Last Reviewed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_review_reminder_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Review Reminder Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_expiry_reminder_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Last Expiry Reminder Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_notes",
+   "fieldtype": "Small Text",
+   "label": "Review Notes"
+  },
+  {
+   "fieldname": "rendered_markdown",
+   "fieldtype": "Long Text",
+   "label": "Rendered LMS Markdown",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 14:42:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Content Draft",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Course Creator",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

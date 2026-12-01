@@ -1,0 +1,171 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="soleos-lms-hub" style="max-width: 960px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+		<div>
+			<h2 style="margin:0;">{{ _("Soleos Learning Hub") }}</h2>
+			<p class="text-muted" style="margin:4px 0 0;">
+				{% if employee %}{{ employee.employee_name }} ({{ employee.name }}){% else %}{{ frappe.session.user }}{% endif %}
+			</p>
+		</div>
+		<a href="/lms" class="btn btn-primary btn-sm">{{ _("Open Full LMS") }}</a>
+	</div>
+
+	<div class="row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Assigned Learning Paths") }}</h4>
+			{% if assignments %}
+				{% for a in assignments %}
+				<div style="padding:8px 0; border-bottom:1px solid #f1f5f9;">
+					<strong>{{ a.program or a.course }}</strong>
+					<div class="text-muted" style="font-size:12px;">
+						{{ _("Status") }}: {{ a.status }} | {{ _("Progress") }}: {{ a.progress }}% | {{ _("Due") }}: {{ a.due_date or "-" }}
+					</div>
+				</div>
+				{% endfor %}
+			{% else %}
+				<p class="text-muted">{{ _("No active learning path assignments.") }}</p>
+			{% endif %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("Due Spaced-Repetition Reviews") }} ({{ due_reviews|length }})</h4>
+			{% if due_reviews %}
+				{% for r in due_reviews %}
+				<div style="padding:8px 0; border-bottom:1px solid #f1f5f9;">
+					<strong>{{ r.question }}</strong>
+					<div class="text-muted" style="font-size:12px;">
+						{{ r.course or "-" }} | {{ _("Interval") }}: {{ r.interval_days }}d
+					</div>
+				</div>
+				{% endfor %}
+			{% else %}
+				<p class="text-muted">{{ _("No reviews due today.") }}</p>
+			{% endif %}
+		</div>
+
+		<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px;">
+			<h4 style="margin-top:0;">{{ _("30/60/90 Onboarding Checkpoints") }}</h4>
+			{% if milestones %}
+				{% for m in milestones %}
+				<div style="padding:8px 0; border-bottom:1px solid #f1f5f9;">
+					<strong>[{{ m.window }}] {{ m.title }}</strong>
+					<div class="text-muted" style="font-size:12px;">
+						{{ m.status }} | {{ _("Due") }}: {{ m.due_date }} | {{ _("Signed Off") }}: {{ _("Yes") if m.manager_signed_off else _("No") }}
+					</div>
+				</div>
+				{% endfor %}
+			{% else %}
+				<p class="text-muted">{{ _("No onboarding plan assigned.") }}</p>
+			{% endif %}
+		</div>
+	</div>
+
+	{% if manager_milestones %}
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-top:16px;">
+		<h4 style="margin-top:0;">{{ _("Pending Manager Sign-Offs") }}</h4>
+		{% for mm in manager_milestones %}
+		<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f1f5f9; gap:8px;">
+			<div>
+				<strong>{{ mm.employee }} — [{{ mm.window }}] {{ mm.title }}</strong>
+				<div class="text-muted" style="font-size:12px;">{{ mm.status }} | {{ _("Due") }}: {{ mm.due_date }}</div>
+			</div>
+			<button class="btn btn-sm btn-success" onclick="soleosSignOff('{{ mm.name }}', this)">{{ _("Sign Off") }}</button>
+		</div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-top:16px;">
+		<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+			<h4 style="margin:0;">{{ _("Microlearning Catalogue") }}</h4>
+			<div style="display:flex; flex-wrap:wrap; gap:8px;">
+				<select id="ml-max-min" class="form-control input-sm" style="width:auto;" onchange="loadMicrolearning()">
+					<option value="">{{ _("Any Duration") }}</option>
+					<option value="5">≤ 5 min</option>
+					<option value="10">≤ 10 min</option>
+					<option value="15">≤ 15 min</option>
+				</select>
+				<input id="ml-tag" type="text" class="form-control input-sm" style="width:140px;" placeholder="{{ _('Filter tag...') }}" oninput="loadMicrolearning()" />
+			</div>
+		</div>
+		<div id="ml-list" class="text-muted">{{ _("Loading...") }}</div>
+	</div>
+
+	<div class="card" style="padding:16px; border:1px solid #e2e8f0; border-radius:8px; margin-top:16px;">
+		<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+			<h4 style="margin:0;">{{ _("Offline Mobile Pack (Weak Connectivity Mode)") }}</h4>
+			<div style="display:flex; gap:8px;">
+				<button class="btn btn-xs btn-primary" onclick="downloadOfflinePack()">{{ _("Download Offline Pack") }}</button>
+				<button class="btn btn-xs btn-success" onclick="syncOfflineQueue()">{{ _("Sync Offline Progress") }}</button>
+			</div>
+		</div>
+		<div id="offline-status" class="text-muted" style="font-size:12px; margin-top:8px;"></div>
+	</div>
+</div>
+
+<script>
+function loadMicrolearning() {
+	const maxMin = document.getElementById("ml-max-min").value;
+	const tag = document.getElementById("ml-tag").value;
+	frappe.call({
+		method: "lms_custom.microlearning.get_microlearning_catalogue",
+		args: { max_minutes: maxMin || null, tag: tag || null },
+		callback: function(r) {
+			const el = document.getElementById("ml-list");
+			const items = r.message || [];
+			if (!items.length) {
+				el.innerHTML = "<p class='text-muted'>{{ _('No microlearning lessons found.') }}</p>";
+				return;
+			}
+			el.innerHTML = items.map(i => `
+				<div style="padding:8px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+					<div>
+						<strong>${frappe.utils.escape_html(i.title)}</strong>
+						<div class="text-muted" style="font-size:12px;">
+							${frappe.utils.escape_html(i.course || "")} | ${i.soleos_duration_minutes || 0} min | ${frappe.utils.escape_html(i.soleos_template_type || "")}
+						</div>
+					</div>
+					<span class="badge">${frappe.utils.escape_html(i.progress_status || "Incomplete")}</span>
+				</div>
+			`).join("");
+		}
+	});
+}
+
+function soleosSignOff(name, btn) {
+	btn.disabled = true;
+	frappe.call({
+		method: "lms_custom.onboarding.sign_off_milestone",
+		args: { milestone_name: name },
+		callback: function() { location.reload(); }
+	});
+}
+
+document.addEventListener("DOMContentLoaded", loadMicrolearning);
+
+function downloadOfflinePack() {
+	frappe.call({
+		method: "lms_custom.offline.download_offline_learning_pack",
+		callback: (r) => {
+			localStorage.setItem("soleos_offline_pack", JSON.stringify(r.message));
+			document.getElementById("offline-status").innerText = "Cached " + (r.message.lessons || []).length + " microlearning lessons offline.";
+		}
+	});
+}
+
+function syncOfflineQueue() {
+	const raw = localStorage.getItem("soleos_offline_queue") || "[]";
+	frappe.call({
+		method: "lms_custom.offline.sync_offline_completions",
+		args: { events_json: raw },
+		callback: (r) => {
+			localStorage.setItem("soleos_offline_queue", "[]");
+			document.getElementById("offline-status").innerText = "Synced " + (r.message.synced || 0) + " offline completions.";
+		}
+	});
+}
+</script>
+{% endblock %}

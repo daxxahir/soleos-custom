@@ -1,0 +1,72 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div style="max-width: 1020px; margin: 0 auto; padding: 16px;">
+	{% include "lms_custom/templates/includes/lms_custom_nav.html" %}
+	<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+		<div>
+			<h2 style="margin:0;">{{ _("Training Collateral Library") }}</h2>
+			<p class="text-muted" style="margin:4px 0 0;">{{ _("Approved current training and business collateral.") }}</p>
+		</div>
+		<div style="display:flex; gap:8px;">
+			<select id="col-cat-filter" class="form-control input-sm" style="width:auto;" onchange="filterCollateral()">
+				<option value="">{{ _("All Categories") }}</option>
+				{% for c in categories %}
+				<option value="{{ c.name }}">{{ c.category_name }}</option>
+				{% endfor %}
+			</select>
+			{% if is_author %}
+			<a href="/app/soleos-training-collateral" class="btn btn-primary btn-sm">{{ _("Manage Collateral") }}</a>
+			{% endif %}
+		</div>
+	</div>
+
+	<div id="col-list" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+		{% for item in items %}
+		<div class="card col-card" data-category="{{ item.category }}" style="padding:14px; border:1px solid #e2e8f0; border-radius:8px;">
+			<div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+				<strong>{{ item.title }}</strong>
+				<span class="badge badge-success">v{{ item.version }}</span>
+			</div>
+			<div class="text-muted" style="font-size:12px; margin:6px 0;">
+				{{ item.category }} | {{ _("Effective") }}: {{ item.effective_date or "-" }}
+			</div>
+			<div style="display:flex; gap:8px; margin-top:10px;">
+				{% if item.file %}
+				<a href="{{ item.file }}" target="_blank" class="btn btn-xs btn-primary">{{ _("Open File") }}</a>
+				{% elif item.external_link %}
+				<a href="{{ item.external_link }}" target="_blank" class="btn btn-xs btn-primary">{{ _("Open Link") }}</a>
+				{% endif %}
+				<button class="btn btn-xs btn-default" onclick="showHistory('{{ item.name }}')">{{ _("History") }}</button>
+			</div>
+		</div>
+		{% endfor %}
+	</div>
+	<div id="col-history" style="margin-top:16px;"></div>
+</div>
+
+<script>
+function filterCollateral() {
+	const cat = document.getElementById("col-cat-filter").value;
+	document.querySelectorAll(".col-card").forEach(el => {
+		el.style.display = (!cat || el.dataset.category === cat) ? "" : "none";
+	});
+}
+
+function showHistory(name) {
+	frappe.call({
+		method: "lms_custom.collateral.get_collateral_history",
+		args: { collateral_name: name },
+		callback: (r) => {
+			const rows = r.message || [];
+			document.getElementById("col-history").innerHTML = `
+				<div class="card" style="padding:14px; border:1px solid #e2e8f0; border-radius:8px;">
+					<h5 style="margin-top:0;">{{ _("Version History") }}</h5>
+					${rows.map(v => `<div style="padding:4px 0;">v${frappe.utils.escape_html(v.version)} — ${frappe.utils.escape_html(v.approval_status)} (${v.is_current_version ? "Current" : "Historical"})</div>`).join("")}
+				</div>
+			`;
+		}
+	});
+}
+</script>
+{% endblock %}

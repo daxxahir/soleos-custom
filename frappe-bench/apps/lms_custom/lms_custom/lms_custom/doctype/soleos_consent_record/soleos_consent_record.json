@@ -1,0 +1,99 @@
+{
+ "actions": [],
+ "autoname": "format:CNS-{YYYY}-{#####}",
+ "creation": "2026-11-26 17:58:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "user",
+  "consent_type",
+  "jurisdiction",
+  "consented",
+  "consented_on",
+  "revoked_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Consent Type",
+   "options": "Call Recording\nData Processing\nAnalytics Leaderboard",
+   "reqd": 1
+  },
+  {
+   "default": "India DPDP",
+   "fieldname": "jurisdiction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Privacy Jurisdiction",
+   "options": "India DPDP\nAfrica / GDPR\nGeneral"
+  },
+  {
+   "default": "1",
+   "fieldname": "consented",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Consented"
+  },
+  {
+   "default": "Now",
+   "fieldname": "consented_on",
+   "fieldtype": "Datetime",
+   "label": "Consented On"
+  },
+  {
+   "fieldname": "revoked_on",
+   "fieldtype": "Datetime",
+   "label": "Revoked On"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-26 17:58:00.000000",
+ "modified_by": "Administrator",
+ "module": "LMS Custom",
+ "name": "Soleos Consent Record",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "HR Manager"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Employee"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
