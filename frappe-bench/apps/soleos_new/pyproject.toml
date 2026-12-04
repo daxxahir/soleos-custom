@@ -1,0 +1,15 @@
+[project]
+name = "soleos_new"
+version = "0.0.1"
+description = "Soleos Custom App for Purchase and Selling Workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"

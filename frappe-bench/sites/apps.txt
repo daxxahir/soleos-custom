@@ -14,3 +14,4 @@ blog
 crm_custom
 lms_custom
 hrms_custom
+soleos_new

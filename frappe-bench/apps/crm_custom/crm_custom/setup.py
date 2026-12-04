@@ -15,6 +15,9 @@ def setup_all():
     setup_crm_activities_scripts()
     setup_clickable_contacts_and_phones()
     cleanup_other_workspaces()
+    # Skip upstream crm.demo.api.create_demo_data during Setup Wizard: it inserts
+    # legacy Task statuses ("Todo"/"Backlog") and Deal stages rejected by crm_custom.
+    frappe.db.set_default("crm_demo_data_created", "1")
     frappe.clear_cache()
     frappe.logger("crm_custom").info("Soleos App Setup completed.")
 

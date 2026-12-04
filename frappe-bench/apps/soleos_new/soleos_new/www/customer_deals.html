@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title or "My Open Deals | Soleos Portal" }}</title>
+  <link rel="stylesheet" href="/assets/soleos_new/css/customer_deals.css?v=1" />
+</head>
+<body>
+  <div id="customer-portal-app" class="scp-shell">
+    <header class="scp-topbar">
+      <div class="scp-brand">
+        <span class="scp-logo">S</span>
+        <div>
+          <div class="scp-brand-title">Soleos Client Portal</div>
+          <div class="scp-brand-sub">Open Deal Procurement, Sales &amp; UTR Settlement Tracker</div>
+        </div>
+      </div>
+
+      <nav class="scp-nav">
+        <a href="/customer-deals" class="scp-nav-link active">My Open Deals</a>
+        <a href="/quotations" class="scp-nav-link">Quotations</a>
+        <a href="/orders" class="scp-nav-link">Sales Orders</a>
+        <a href="/invoices" class="scp-nav-link">Invoices</a>
+        {% if is_reviewer %}
+        <a href="/desk/open-deal" class="scp-nav-link">Internal Desk</a>
+        {% endif %}
+      </nav>
+
+      <div class="scp-user-bar">
+        <div class="scp-user-meta">
+          <div class="scp-user-name">{{ user_fullname }}</div>
+          <div class="scp-user-email">{{ user }}</div>
+        </div>
+        <button id="scp-logout-btn" type="button" class="scp-btn scp-btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="scp-main">
+      <section class="scp-toolbar">
+        <div>
+          <h1 class="scp-page-title">Deal &amp; Order Transparency Portal</h1>
+          <p class="scp-page-subtitle" id="scp-customer-banner">Loading your deals...</p>
+        </div>
+        <div class="scp-toolbar-actions">
+          <select id="scp-customer-filter" class="scp-select" style="display:none;"></select>
+          <input id="scp-search-input" type="search" class="scp-input" placeholder="Search deal ID, title, vendor..." />
+          <button id="scp-refresh-btn" type="button" class="scp-btn">Refresh</button>
+        </div>
+      </section>
+
+      <section id="scp-kpi-grid" class="scp-kpi-grid"></section>
+
+      <section class="scp-workspace">
+        <aside class="scp-deal-list-panel">
+          <div class="scp-panel-header">
+            <span>Your Open Deals</span>
+            <span id="scp-deal-count" class="scp-badge">0</span>
+          </div>
+          <div id="scp-deal-list" class="scp-deal-list">
+            <div class="scp-empty">Loading deals...</div>
+          </div>
+        </aside>
+
+        <section id="scp-deal-detail" class="scp-deal-detail-panel">
+          <div class="scp-empty">Select an Open Deal to inspect its live progress, documents, UTRs, and timeline.</div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.SOLEOS_PORTAL_CTX = {
+      csrf_token: {{ csrf_token | tojson }},
+      user: {{ user | tojson }},
+      user_fullname: {{ user_fullname | tojson }},
+      is_reviewer: {{ is_reviewer | tojson }},
+      linked_customers: {{ linked_customers | tojson }},
+      initial_deal: {{ initial_deal | tojson }},
+      initial_customer: {{ initial_customer | tojson }}
+    };
+  </script>
+  <script defer src="/assets/soleos_new/js/customer_deals.js?v=1"></script>
+</body>
+</html>

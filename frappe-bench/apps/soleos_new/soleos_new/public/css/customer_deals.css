@@ -1,0 +1,271 @@
+:root {
+  --scp-bg: #f5f7fa;
+  --scp-surface: #ffffff;
+  --scp-border: #e2e8f0;
+  --scp-text: #0f172a;
+  --scp-muted: #64748b;
+  --scp-primary: #1d4ed8;
+  --scp-done-bg: #dcfce7;
+  --scp-done-text: #166534;
+  --scp-process-bg: #dbeafe;
+  --scp-process-text: #1e40af;
+  --scp-pending-bg: #f1f5f9;
+  --scp-pending-text: #475569;
+  --scp-warn-bg: #fef3c7;
+  --scp-warn-text: #92400e;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--scp-bg);
+  color: var(--scp-text);
+}
+
+.scp-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--scp-surface);
+  border-bottom: 1px solid var(--scp-border);
+  flex-wrap: wrap;
+}
+
+.scp-brand { display: flex; align-items: center; gap: 10px; }
+.scp-logo {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--scp-text); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px;
+}
+.scp-brand-title { font-weight: 700; font-size: 15px; }
+.scp-brand-sub { font-size: 12px; color: var(--scp-muted); }
+
+.scp-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.scp-nav-link {
+  text-decoration: none;
+  color: var(--scp-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.scp-nav-link:hover, .scp-nav-link.active {
+  background: #eff6ff;
+  color: var(--scp-primary);
+}
+
+.scp-user-bar { display: flex; align-items: center; gap: 12px; }
+.scp-user-meta { text-align: right; }
+.scp-user-name { font-size: 13px; font-weight: 600; }
+.scp-user-email { font-size: 11px; color: var(--scp-muted); }
+
+.scp-main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 40px; }
+
+.scp-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.scp-page-title { margin: 0; font-size: 22px; font-weight: 700; }
+.scp-page-subtitle { margin: 4px 0 0; font-size: 13px; color: var(--scp-muted); }
+.scp-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.scp-input, .scp-select {
+  height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--scp-border);
+  border-radius: 8px;
+  background: var(--scp-surface);
+  font-size: 13px;
+}
+.scp-input { min-width: 240px; }
+
+.scp-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--scp-border);
+  border-radius: 8px;
+  background: var(--scp-surface);
+  color: var(--scp-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.scp-btn:hover { background: #f8fafc; }
+.scp-btn-primary {
+  background: var(--scp-primary);
+  color: #fff;
+  border-color: var(--scp-primary);
+}
+.scp-btn-primary:hover { opacity: 0.92; background: var(--scp-primary); }
+.scp-btn-ghost { background: transparent; }
+
+.scp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.scp-kpi-card {
+  background: var(--scp-surface);
+  border: 1px solid var(--scp-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.scp-kpi-label { font-size: 11px; text-transform: uppercase; color: var(--scp-muted); letter-spacing: 0.03em; }
+.scp-kpi-value { font-size: 20px; font-weight: 700; margin-top: 6px; }
+.scp-kpi-sub { font-size: 12px; color: var(--scp-muted); margin-top: 4px; }
+
+.scp-workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.scp-deal-list-panel, .scp-deal-detail-panel {
+  background: var(--scp-surface);
+  border: 1px solid var(--scp-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.scp-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--scp-border);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.scp-deal-list { max-height: 75vh; overflow-y: auto; }
+.scp-deal-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--scp-border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.scp-deal-item:hover { background: #f8fafc; }
+.scp-deal-item.active { background: #eff6ff; border-left: 3px solid var(--scp-primary); }
+.scp-deal-item-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.scp-deal-id { font-size: 11px; color: var(--scp-muted); font-weight: 600; }
+.scp-deal-title { font-size: 14px; font-weight: 600; margin: 4px 0; }
+.scp-deal-meta { font-size: 12px; color: var(--scp-muted); }
+
+.scp-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--scp-pending-bg);
+  color: var(--scp-pending-text);
+}
+.scp-badge-done { background: var(--scp-done-bg); color: var(--scp-done-text); }
+.scp-badge-in_process { background: var(--scp-process-bg); color: var(--scp-process-text); }
+.scp-badge-pending { background: var(--scp-pending-bg); color: var(--scp-pending-text); }
+.scp-badge-warn { background: var(--scp-warn-bg); color: var(--scp-warn-text); }
+
+.scp-detail-body { padding: 20px; }
+.scp-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--scp-border);
+}
+.scp-detail-title { margin: 4px 0; font-size: 20px; font-weight: 700; }
+.scp-progress-wrap { min-width: 220px; }
+.scp-progress-bar {
+  height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px;
+}
+.scp-progress-fill { height: 100%; background: var(--scp-primary); border-radius: 999px; }
+
+.scp-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--scp-border);
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.scp-tab-btn {
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--scp-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.scp-tab-btn.active {
+  color: var(--scp-primary);
+  border-bottom-color: var(--scp-primary);
+}
+
+.scp-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.scp-stage-card {
+  border: 1px solid var(--scp-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.scp-stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.scp-stage-title { font-size: 13px; font-weight: 600; margin-top: 6px; }
+.scp-stage-detail { font-size: 12px; color: var(--scp-muted); margin-top: 4px; }
+
+.scp-table-wrap { overflow-x: auto; border: 1px solid var(--scp-border); border-radius: 8px; margin-top: 10px; }
+table.scp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.scp-table th, table.scp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--scp-border);
+  text-align: left;
+}
+table.scp-table th { background: #f8fafc; font-size: 12px; color: var(--scp-muted); font-weight: 600; }
+table.scp-table tr:last-child td { border-bottom: none; }
+
+.scp-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.scp-doc-card {
+  border: 1px solid var(--scp-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.scp-doc-type { font-size: 11px; color: var(--scp-muted); text-transform: uppercase; }
+.scp-doc-name { font-size: 14px; font-weight: 600; margin: 4px 0; }
+
+.scp-timeline { display: flex; flex-direction: column; gap: 10px; }
+.scp-timeline-item {
+  border-left: 3px solid var(--scp-border);
+  padding: 6px 12px;
+}
+.scp-timeline-time { font-size: 11px; color: var(--scp-muted); }
+.scp-timeline-msg { font-size: 13px; font-weight: 500; margin-top: 2px; }
+
+.scp-empty { padding: 32px 16px; text-align: center; color: var(--scp-muted); font-size: 13px; }
+
+@media (max-width: 980px) {
+  .scp-workspace { grid-template-columns: 1fr; }
+  .scp-deal-list { max-height: 320px; }
+}

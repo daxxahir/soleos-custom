@@ -1,0 +1,650 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-03 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_overview",
+  "naming_series",
+  "deal_title",
+  "status",
+  "company",
+  "currency",
+  "col_client",
+  "customer",
+  "customer_name",
+  "contact_person",
+  "contact_email",
+  "contact_mobile",
+  "sec_origin",
+  "crm_lead",
+  "crm_deal",
+  "lead",
+  "col_project",
+  "project_capacity_mw",
+  "project_location",
+  "requirement_summary",
+  "sec_overview_html",
+  "comparison_summary_html",
+  "tab_proposals",
+  "vendor_proposals",
+  "sec_selected_vendor",
+  "selected_supplier",
+  "selected_supplier_name",
+  "selected_supplier_quotation",
+  "col_selection_meta",
+  "client_selection_date",
+  "client_selection_notes",
+  "tab_commercials",
+  "vendor_material_cost",
+  "company_margin_percent",
+  "company_margin_amount",
+  "col_charges",
+  "dsc_charges",
+  "other_charges",
+  "selling_amount",
+  "gross_margin",
+  "gross_margin_percent",
+  "sec_items",
+  "items",
+  "tab_selling_buying",
+  "sec_selling_docs",
+  "quotation",
+  "client_proforma_invoice",
+  "customer_po_number",
+  "customer_po_date",
+  "customer_po_attachment",
+  "sales_order",
+  "sales_invoice",
+  "col_buying_docs",
+  "purchase_order",
+  "vendor_proforma_invoice",
+  "vendor_pi_verified",
+  "vendor_po_acknowledgement",
+  "poa_verified",
+  "purchase_invoice",
+  "tab_settlement",
+  "total_client_received",
+  "client_outstanding",
+  "gross_margin_realized",
+  "col_vendor_settlement",
+  "total_vendor_paid",
+  "vendor_outstanding",
+  "net_cash_position",
+  "sec_ledger",
+  "payment_ledger",
+  "tab_timeline",
+  "activity_timeline"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_overview",
+   "fieldtype": "Tab Break",
+   "label": "Overview & Requirement"
+  },
+  {
+   "default": "OPD-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "OPD-.YYYY.-.####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "deal_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Deal / Project Title",
+   "reqd": 1
+  },
+  {
+   "default": "Draft / Requirement",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Workflow Stage",
+   "options": "Draft / Requirement\nVendor Proposals\nVendor Selected\nCommercial & Client PI\nCustomer PO & Sales Order\nProcurement & Verification\nInvoiced & Settlement\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "INR",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "col_client",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Client / Customer",
+   "options": "Customer"
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Client Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Link",
+   "label": "Client Contact",
+   "options": "Contact"
+  },
+  {
+   "fetch_from": "contact_person.email_id",
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Client Email",
+   "options": "Email"
+  },
+  {
+   "fetch_from": "contact_person.mobile_no",
+   "fieldname": "contact_mobile",
+   "fieldtype": "Data",
+   "label": "Client Mobile"
+  },
+  {
+   "fieldname": "sec_origin",
+   "fieldtype": "Section Break",
+   "label": "CRM / Lead & Project Requirement"
+  },
+  {
+   "fieldname": "crm_lead",
+   "fieldtype": "Link",
+   "label": "CRM Lead",
+   "options": "CRM Lead"
+  },
+  {
+   "fieldname": "crm_deal",
+   "fieldtype": "Link",
+   "label": "CRM Deal",
+   "options": "CRM Deal"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "ERPNext Lead",
+   "options": "Lead"
+  },
+  {
+   "fieldname": "col_project",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project_capacity_mw",
+   "fieldtype": "Float",
+   "label": "Project Capacity (MW)"
+  },
+  {
+   "fieldname": "project_location",
+   "fieldtype": "Data",
+   "label": "Project Location"
+  },
+  {
+   "fieldname": "requirement_summary",
+   "fieldtype": "Small Text",
+   "label": "Material & Scope Requirements"
+  },
+  {
+   "fieldname": "sec_overview_html",
+   "fieldtype": "Section Break",
+   "label": "Live Deal Financial & Comparison Dashboard"
+  },
+  {
+   "fieldname": "comparison_summary_html",
+   "fieldtype": "HTML",
+   "label": "Open Deal Dashboard"
+  },
+  {
+   "fieldname": "tab_proposals",
+   "fieldtype": "Tab Break",
+   "label": "Vendor Proposals & Selection"
+  },
+  {
+   "fieldname": "vendor_proposals",
+   "fieldtype": "Table",
+   "label": "Vendor Proposals",
+   "options": "Open Deal Vendor Proposal"
+  },
+  {
+   "fieldname": "sec_selected_vendor",
+   "fieldtype": "Section Break",
+   "label": "Client Selected Vendor"
+  },
+  {
+   "fieldname": "selected_supplier",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Selected Vendor",
+   "options": "Supplier"
+  },
+  {
+   "fetch_from": "selected_supplier.supplier_name",
+   "fieldname": "selected_supplier_name",
+   "fieldtype": "Data",
+   "label": "Selected Vendor Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "selected_supplier_quotation",
+   "fieldtype": "Link",
+   "label": "Selected Supplier Quotation",
+   "options": "Supplier Quotation"
+  },
+  {
+   "fieldname": "col_selection_meta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client_selection_date",
+   "fieldtype": "Datetime",
+   "label": "Client Selection Timestamp"
+  },
+  {
+   "fieldname": "client_selection_notes",
+   "fieldtype": "Small Text",
+   "label": "Client Selection Notes"
+  },
+  {
+   "fieldname": "tab_commercials",
+   "fieldtype": "Tab Break",
+   "label": "Commercial Calculation"
+  },
+  {
+   "default": "0",
+   "fieldname": "vendor_material_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Purchase Value (Vendor Cost)"
+  },
+  {
+   "default": "0",
+   "fieldname": "company_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Company Margin %"
+  },
+  {
+   "default": "0",
+   "fieldname": "company_margin_amount",
+   "fieldtype": "Currency",
+   "label": "Company Margin Amount"
+  },
+  {
+   "fieldname": "col_charges",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "dsc_charges",
+   "fieldtype": "Currency",
+   "label": "DSC Charges"
+  },
+  {
+   "default": "0",
+   "fieldname": "other_charges",
+   "fieldtype": "Currency",
+   "label": "Other Applicable Charges"
+  },
+  {
+   "default": "0",
+   "fieldname": "selling_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Sales Value (Client Selling Amount)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_margin",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Gross Margin (Before Taxes & Expenses)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Gross Margin %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_items",
+   "fieldtype": "Section Break",
+   "label": "Deal Items Breakdown"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Deal Items",
+   "options": "Open Deal Item"
+  },
+  {
+   "fieldname": "tab_selling_buying",
+   "fieldtype": "Tab Break",
+   "label": "Selling & Buying Transactions"
+  },
+  {
+   "fieldname": "sec_selling_docs",
+   "fieldtype": "Section Break",
+   "label": "Selling Flow (Company -> Client)"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Client Quotation",
+   "options": "Quotation"
+  },
+  {
+   "fieldname": "client_proforma_invoice",
+   "fieldtype": "Link",
+   "label": "Client Proforma Invoice (PI)",
+   "options": "Client Proforma Invoice"
+  },
+  {
+   "fieldname": "customer_po_number",
+   "fieldtype": "Data",
+   "label": "Customer PO Number"
+  },
+  {
+   "fieldname": "customer_po_date",
+   "fieldtype": "Date",
+   "label": "Customer PO Date"
+  },
+  {
+   "fieldname": "customer_po_attachment",
+   "fieldtype": "Attach",
+   "label": "Customer PO Attachment"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Final Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "fieldname": "col_buying_docs",
+   "fieldtype": "Column Break",
+   "label": "Buying Flow (Company -> Vendor)"
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Vendor Purchase Order",
+   "options": "Purchase Order"
+  },
+  {
+   "fieldname": "vendor_proforma_invoice",
+   "fieldtype": "Link",
+   "label": "Vendor Proforma Invoice",
+   "options": "Vendor Proforma Invoice"
+  },
+  {
+   "default": "0",
+   "fieldname": "vendor_pi_verified",
+   "fieldtype": "Check",
+   "label": "Vendor PI Verified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vendor_po_acknowledgement",
+   "fieldtype": "Link",
+   "label": "Vendor PO Acknowledgement (POA)",
+   "options": "Vendor PO Acknowledgement"
+  },
+  {
+   "default": "0",
+   "fieldname": "poa_verified",
+   "fieldtype": "Check",
+   "label": "POA Verified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Vendor Purchase Invoice",
+   "options": "Purchase Invoice"
+  },
+  {
+   "fieldname": "tab_settlement",
+   "fieldtype": "Tab Break",
+   "label": "Payment Settlement & UTR"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_client_received",
+   "fieldtype": "Currency",
+   "label": "Total Client Payment Received",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "client_outstanding",
+   "fieldtype": "Currency",
+   "label": "Client Outstanding Amount",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "gross_margin_realized",
+   "fieldtype": "Currency",
+   "label": "Gross Margin Summary",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_vendor_settlement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_vendor_paid",
+   "fieldtype": "Currency",
+   "label": "Total Vendor Payment Completed",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "vendor_outstanding",
+   "fieldtype": "Currency",
+   "label": "Vendor Outstanding Amount",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "net_cash_position",
+   "fieldtype": "Currency",
+   "label": "Net Cash Balance (Received - Paid)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_ledger",
+   "fieldtype": "Section Break",
+   "label": "Deal Payment & UTR Ledger"
+  },
+  {
+   "fieldname": "payment_ledger",
+   "fieldtype": "Table",
+   "label": "Payment Ledger",
+   "options": "Deal Payment Ledger"
+  },
+  {
+   "fieldname": "tab_timeline",
+   "fieldtype": "Tab Break",
+   "label": "Shared Activity Timeline"
+  },
+  {
+   "fieldname": "activity_timeline",
+   "fieldtype": "Table",
+   "label": "Shared Activity Timeline",
+   "options": "Open Deal Activity",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "group": "Selling",
+   "link_doctype": "Quotation",
+   "link_fieldname": "custom_open_deal"
+  },
+  {
+   "group": "Selling",
+   "link_doctype": "Client Proforma Invoice",
+   "link_fieldname": "open_deal"
+  },
+  {
+   "group": "Selling",
+   "link_doctype": "Sales Order",
+   "link_fieldname": "custom_open_deal"
+  },
+  {
+   "group": "Selling",
+   "link_doctype": "Sales Invoice",
+   "link_fieldname": "custom_open_deal"
+  },
+  {
+   "group": "Buying",
+   "link_doctype": "Supplier Quotation",
+   "link_fieldname": "custom_open_deal"
+  },
+  {
+   "group": "Buying",
+   "link_doctype": "Purchase Order",
+   "link_fieldname": "custom_open_deal"
+  },
+  {
+   "group": "Buying",
+   "link_doctype": "Vendor Proforma Invoice",
+   "link_fieldname": "open_deal"
+  },
+  {
+   "group": "Buying",
+   "link_doctype": "Vendor PO Acknowledgement",
+   "link_fieldname": "open_deal"
+  },
+  {
+   "group": "Buying",
+   "link_doctype": "Purchase Invoice",
+   "link_fieldname": "custom_open_deal"
+  },
+  {
+   "group": "Payments",
+   "link_doctype": "Payment Entry",
+   "link_fieldname": "custom_open_deal"
+  }
+ ],
+ "modified": "2026-12-03 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Soleos New",
+ "name": "Open Deal",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "deal_title"
+}
